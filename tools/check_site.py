@@ -3,12 +3,17 @@
 
 Usage:
   python3 tools/check_site.py _site                 # check the built site folder
+  python3 tools/check_site.py _site --remote        # also confirm every external image URL loads
   python3 tools/check_site.py --live https://mohib-digital.github.io/sp-painting-website/
 
 Local mode checks every HTML page: it parses, has a <title> and viewport meta,
 every relative link/asset exists, JSON-LD is valid JSON, inline scripts pass
 `node --check` (when node is installed), concept pages target the homepage keyword,
 and no secrets or private deal terms slipped into published files.
+Copy rules: visible text (including alt/placeholder/aria-label, <title>, meta description and
+JSON-LD strings) must not contain em dashes, en dashes, emoji or banned buzzwords. Concept pages
+must use the exact homepage keyword in <title>, H1, meta description, the first 100 words after the
+H1 and at least two H2s, and carry the noindex robots meta.
 Live mode fetches each page (with retries while Pages finishes deploying) and
 confirms HTTP 200 and the expected content.
 """
@@ -17,6 +22,10 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
 KEYWORD_H1 = re.compile(r"professional painting services in\s+melbourne", re.I)
+DASHES = re.compile("[\u2013\u2014\u2015\u2012]")
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u2190-\u21FF\u2300-\u23FF]")
+BUZZWORDS = re.compile(r"\b(elevat\w*|transform\w*|seamless\w*|unleash\w*|unlock\w*|effortless\w*|your vision|look no further|in today'?s world)\b", re.I)
+WORDS_MIN, WORDS_MAX = 1200, 2000
 PAGES = ["", "samples/", "samples/concept-1-heritage/", "samples/concept-2-bold/", "samples/concept-3-fresh/"]
 FORBIDDEN = [
     (re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), "GitHub token"),
@@ -34,9 +43,38 @@ class Page(HTMLParser):
         self._in = None
         self._script_type = None
         self._buf = []
+        self.h2s, self.meta_desc, self.robots = [], "", ""
+        self.visible, self.attr_text, self.images = [], [], []
+        self._skip = 0          # depth inside <script>/<style>/<template>
+        self._h2 = None
+        self.body_from_h1 = []  # visible text after the H1 opens
+        self._seen_h1 = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in ("script", "style", "template"):
+            self._skip += 1
+        for k in ("alt", "title", "placeholder", "aria-label"):
+            if a.get(k):
+                self.attr_text.append(a[k])
+        if tag == "input" and a.get("type") in ("submit", "button") and a.get("value"):
+            self.attr_text.append(a["value"])
+        if tag == "meta" and a.get("name") == "description":
+            self.meta_desc = a.get("content", "")
+        if tag == "meta" and a.get("name") == "robots":
+            self.robots = a.get("content", "")
+        if tag in ("img", "source"):
+            for k in ("src", "srcset", "data-src"):
+                for part in (a.get(k) or "").split(","):
+                    u = part.strip().split(" ")[0]
+                    if u.startswith(("http:", "https:")):
+                        self.images.append(u)
+        for m in re.finditer(r"url\((['\"]?)(https?://[^)'\"]+)\1\)", a.get("style") or ""):
+            self.images.append(m.group(2))
+        if tag == "h1":
+            self._seen_h1 = True
+        if tag == "h2":
+            self._h2 = []
         for k in ("href", "src"):
             if a.get(k) and tag in ("a", "link", "img", "script", "source"):
                 self.refs.append(a[k])
@@ -51,8 +89,19 @@ class Page(HTMLParser):
     def handle_data(self, d):
         if self._in:
             self._buf.append(d)
+        if not self._skip:
+            self.visible.append(d)
+            if self._seen_h1:
+                self.body_from_h1.append(d)
+            if self._h2 is not None:
+                self._h2.append(d)
 
     def handle_endtag(self, tag):
+        if tag in ("script", "style", "template") and self._skip:
+            self._skip -= 1
+        if tag == "h2" and self._h2 is not None:
+            self.h2s.append(" ".join("".join(self._h2).split()))
+            self._h2 = None
         if tag == self._in:
             text = "".join(self._buf)
             if tag == "title":
@@ -65,14 +114,39 @@ class Page(HTMLParser):
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
+        if tag in ("script", "style", "template") and self._skip:
+            self._skip -= 1
+
+
+def json_strings(x):
+    if isinstance(x, dict):
+        for v in x.values():
+            yield from json_strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from json_strings(v)
+    elif isinstance(x, str):
+        yield x
+
+
+def copy_errors(rel, texts):
+    """Dash, emoji and buzzword rules for text a visitor (or Google) can see."""
+    errors = []
+    for label, text in texts:
+        for pat, what in ((DASHES, "em/en dash"), (EMOJI, "emoji or symbol"), (BUZZWORDS, "buzzword")):
+            for m in pat.finditer(text):
+                ctx = " ".join(text[max(0, m.start() - 40):m.end() + 40].split())
+                errors.append(f"{rel}: {what} {m.group(0)!r} in {label}: ...{ctx}...")
+    return errors
 
 
 def is_local(ref):
     return not (ref.startswith(("http:", "https:", "//", "#", "tel:", "mailto:", "data:", "/")) or ref == "")
 
 
-def check_local(root):
+def check_local(root, remote=False):
     errors, n = [], 0
+    images = {}
     node = shutil.which("node")
     for dirpath, _, files in os.walk(root):
         for f in files:
@@ -100,10 +174,11 @@ def check_local(root):
                     target = os.path.join(target, "index.html")
                 if not os.path.exists(target):
                     errors.append(f"{rel}: broken link/asset -> {ref}")
+            ld_text = []
             for typ, body in p.scripts:
                 if typ == "application/ld+json":
                     try:
-                        json.loads(body)
+                        ld_text += list(json_strings(json.loads(body)))
                     except ValueError as e:
                         errors.append(f"{rel}: invalid JSON-LD ({e})")
                 elif body.strip() and node:
@@ -113,14 +188,60 @@ def check_local(root):
                     os.unlink(t.name)
                     if r.returncode:
                         errors.append(f"{rel}: inline script syntax error\n{r.stderr.strip()[:400]}")
+            visible = " ".join(" ".join(p.visible).split())
+            errors += copy_errors(rel, [("visible text", visible), ("alt/placeholder/label text", " | ".join(p.attr_text)),
+                                        ("<title>", p.title), ("meta description", p.meta_desc),
+                                        ("JSON-LD", " | ".join(ld_text))])
+            for u in p.images:
+                images.setdefault(u, rel)
             if re.search(r"samples/concept-[^/]+/index\.html$", rel.replace(os.sep, "/")):
                 if not KEYWORD_H1.search(p.h1):
                     errors.append(f"{rel}: H1 should contain 'Professional Painting Services in Melbourne' (got: {p.h1!r})")
                 if not KEYWORD_H1.search(p.title):
                     errors.append(f"{rel}: <title> should contain the homepage keyword")
+                if not KEYWORD_H1.search(p.meta_desc):
+                    errors.append(f"{rel}: meta description should contain the homepage keyword")
+                after_h1 = " ".join("".join(p.body_from_h1).split())
+                after_h1 = after_h1[after_h1.find(p.h1) + len(p.h1):] if p.h1 and p.h1 in after_h1 else after_h1
+                if not KEYWORD_H1.search(" ".join(after_h1.split()[:100])):
+                    errors.append(f"{rel}: keyword missing from the first 100 words after the H1")
+                if sum(bool(KEYWORD_H1.search(h)) for h in p.h2s) < 2:
+                    errors.append(f"{rel}: keyword should appear in at least 2 H2s (found {sum(bool(KEYWORD_H1.search(h)) for h in p.h2s)})")
+                if "noindex" not in p.robots:
+                    errors.append(f"{rel}: missing <meta name=robots content=noindex> (design samples stay out of Google)")
+                words = len(visible.split())
+                if not WORDS_MIN <= words <= WORDS_MAX:
+                    errors.append(f"{rel}: {words} visible words, aim for {WORDS_MIN} to {WORDS_MAX}")
+                print(f"  {rel}: {words} words, {len(p.h2s)} H2s, {len(set(p.images))} external images")
     if n == 0:
         errors.append("no HTML pages found")
+    if os.path.exists(os.path.join(root, "robots.txt")):
+        if "Disallow: /" not in open(os.path.join(root, "robots.txt")).read():
+            errors.append("robots.txt must keep 'Disallow: /' while these are design samples")
+    if remote:
+        errors += check_images(images)
     return n, errors
+
+
+def check_images(images):
+    """Every external image must answer 200 with an image content type."""
+    errors = []
+    for url, rel in sorted(images.items()):
+        last = None
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 site-check", "Range": "bytes=0-2047"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    ctype = r.headers.get("Content-Type", "")
+                    last = None if r.status in (200, 206) and ctype.startswith("image/") else f"HTTP {r.status} {ctype}"
+                    break
+            except Exception as e:  # noqa: BLE001
+                last = str(e)
+                time.sleep(2)
+        if last:
+            errors.append(f"{rel}: image does not load: {url} ({last})")
+    print(f"  checked {len(images)} external image URL(s)")
+    return errors
 
 
 def check_live(base):
@@ -152,8 +273,8 @@ def check_live(base):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--live":
         n, errs = check_live(sys.argv[2])
-    elif len(sys.argv) == 2:
-        n, errs = check_local(sys.argv[1])
+    elif len(sys.argv) in (2, 3) and not sys.argv[1].startswith("-"):
+        n, errs = check_local(sys.argv[1], remote="--remote" in sys.argv[2:])
     else:
         sys.exit(__doc__)
     for e in errs:

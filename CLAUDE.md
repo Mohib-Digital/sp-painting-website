@@ -57,19 +57,25 @@ Permanent instructions for every Claude Code session on this repository. Read fu
 - The session proxy may block `*.github.io` and the Pages API. Then the workflow's own "Verify live site" step
   (`check_site.py --live`) is the evidence the site is live; tell Mohib to open the link to confirm visually.
 - A session may have its own `claude/*` development branch; work can be done there, but the result must reach `main`.
+- The cloud environment **sp-painting-website** (personal) allows the client site (read only), `images.unsplash.com`,
+  `mohib-digital.github.io` and the competitor domains from the audit, so live checks and image checks work from the session.
+  `unsplash.com` search pages sit behind a bot challenge: do not try to get around it; reuse the verified image IDs in the
+  concepts or check new IDs with `check_site.py --remote`.
+- Playwright screenshots need `proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' }` and a local
+  server (`cd _site && python3 -m http.server 8765`). Force lazy images to eager before a full-page shot.
 
 ## Repo layout
 ```
 index.html                    redirect to samples/
 robots.txt, .nojekyll         keep samples out of search, plain static hosting
 samples/index.html            concept chooser for the client
-samples/concept-1-heritage/   Concept 1 · Heritage Craft (premium, serif, heritage homes)
-samples/concept-2-bold/       Concept 2 · Bold Local Pro (lead-gen, hero quote form, before/after)
-samples/concept-3-fresh/      Concept 3 · Fresh Colour Studio (swatch theme, try-a-colour room)
+samples/concept-1-heritage/   Concept 1 · Editorial Craft (paper tones, Fraunces serif, period homes)
+samples/concept-2-bold/       Concept 2 · Local Pro (dark photo hero, 2-step quote form, Archivo, lead-gen)
+samples/concept-3-fresh/      Concept 3 · Colour Studio (white + yellow blocks, bento tiles, colour advice)
 assets/logo/sp-logo.png       logo (cut from a screenshot — replace with client's original file when received)
 docs/                         competitor research, sitemap, hosting notes (NOT published to Pages)
 tools/build_site.sh           builds _site/ (only samples + logo are published)
-tools/check_site.py           site checks (local and --live)
+tools/check_site.py           site checks (local, --remote image check, --live)
 .github/workflows/            GitHub Pages deployment
 ```
 
@@ -78,9 +84,23 @@ tools/check_site.py           site checks (local and --live)
   suburb links, process, reviews block (labelled sample), FAQs, quote form (demo submit), click-to-call, mobile call bar.
 - Internal links use the planned WordPress URL pattern: `/{service-slug}/`, `/painters-{suburb}/`.
 - Australian English spelling (colour, organise, neighbour).
+- Homepage depth: 1,200 to 1,800 words per concept (competitor median is about 1,450). Keyword in title, H1, meta,
+  first 100 words and at least 2 H2s. Schema: `HousePainter` with a `Service` offer catalogue, plus `FAQPage` whose text
+  matches the visible FAQ answers exactly. No `aggregateRating` until real reviews are supplied.
+- Real facts only: business name, phone 0470 234 567, email, Melbourne, Facebook. Every other stat, credential, price,
+  review, project or case study carries a visible `sample` label (`.smp`).
+- Human-written look: no em or en dashes, emoji or arrow characters in copy (use SVG icons), no buzzwords (elevate,
+  transform, seamless, unleash, unlock, effortless, "your vision", "look no further", "in today's world"), no eyebrow
+  pills, gradient blobs or glowing shadows. Layouts must be rebuildable in Elementor: plain sections, no fragile JS.
+- `tools/check_site.py` enforces the dash, emoji, buzzword, keyword, word-count and noindex rules and fails CI on them.
 
 ## Progress log
 - **2026-12-09** — Repo created empty; a Claude Code session added a first CLAUDE.md on `claude/zen-wright-abk06l`.
 - **2026-12-09** — Three homepage concepts (Heritage Craft, Bold Local Pro, Fresh Colour Studio), concept chooser, logo,
   docs, build/check tools and the Pages workflow imported from the earlier session via branch `samples-import` (b6ae249).
   Merged with the session branch (unrelated histories), CLAUDE.md files combined, pushed to `main` as the first deployment.
+- **2026-12-09** — Competitor audit written (`docs/competitor-homepage-audit.md`, 10 Melbourne painters, 19-row gap list).
+  All three concepts rebuilt to agency standard from that gap list: Editorial Craft (ed483de), Local Pro (bbc3657),
+  Colour Studio. `check_site.py` extended (copy rules, keyword placement, word count, `--remote` image check, added to CI),
+  chooser and README updated. Waiting on client facts listed in the session report (photos, reviews, licence, insurance,
+  warranty, years, ABN, memberships, hours, logo file).

@@ -28,7 +28,7 @@ jobs:
       - name: Build site folder
         run: bash tools/build_site.sh
       - name: Check site (links, schema, scripts, keyword, no secrets)
-        run: python3 tools/check_site.py _site
+        run: python3 tools/check_site.py _site --remote
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
