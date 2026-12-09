@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Outfit:wght@400;500;600&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"HousePainter","@id":"https://sppaintingremodeling.com.au/#business","name":"Superior Plus Painting & Remodeling","alternateName":"SP Painting","url":"https://sppaintingremodeling.com.au/","telephone":"+61470234567","email":"sppainting.remodeling@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},"areaServed":["Hawthorn","Camberwell","Kew","Balwyn","Canterbury","Toorak","Brighton","Glen Waverley","Wheelers Hill","Vermont South","Mornington","Melbourne"],"sameAs":["https://www.facebook.com/people/Superior-Plus-Painting-Remodeling-Services/100075874374049/"],
@@ -40,550 +40,495 @@
 ]}
 </script>
 <style>
-/* Concept 2 · Local Pro
-   Conversion first. Dark green hero with the quote form in view, yellow actions, white cards on warm grey.
-   Archivo for headings, Source Sans 3 for reading. Sections are plain containers for Elementor. */
+/* ==== SP design system (shared by all three concepts) ==== */
 :root{
-  --ink:#16201a;--ink2:#2d3830;--mut:#5c665e;--bg:#fff;--soft:#f4f3ee;--line:#e2e1d9;
-  --g:#284725;--dk:#13231a;--dk2:#1b3022;--y:#f2c31a;--y2:#ffd43b;--r:#8f2824;
-  --h:"Archivo",system-ui,sans-serif;--b:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --wrap:1200px;--gut:clamp(18px,4vw,32px);--rad:10px;--sh:0 1px 2px rgba(20,30,20,.06),0 8px 24px rgba(20,30,20,.07);
-  --sec:clamp(64px,8vw,104px);
+  --ink:#15171C;--tx:#4A4F5C;--grey:#8A8F99;--line:#E8E6E0;--white:#FFFFFF;--off:#FAF8F4;
+  --dk:#13231A;--g:#284725;--g-h:#1E381C;--r:#8F2824;--r-h:#74201D;--r-tint:#F6ECEB;--star:#F2C31A;
+  --on-dk:rgba(245,247,250,.74);
+  --fh:"Oswald","Arial Narrow",system-ui,sans-serif;--fb:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;--fi:"Inter",system-ui,sans-serif;
+  --wrap:1200px;--gut:24px;--sec:96px;--head:48px;--gap:24px;--pad:28px;
+  --rad:16px;--rad-ctl:10px;--rad-xs:8px;
+  --sh:0 12px 32px -14px rgba(21,23,28,.18);--sh-h:0 20px 40px -16px rgba(21,23,28,.24);
 }
+@media (max-width:767px){:root{--sec:64px;--pad:20px;--gut:20px;--head:36px}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{margin:0;font:17px/1.6 var(--b);color:var(--ink);background:var(--bg);overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;font:500 16px/28px var(--fb);color:var(--tx);background:var(--white);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,4.6vw,58px)}
-h2{font-size:clamp(30px,3.3vw,44px)}
-h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 p{margin:0 0 16px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--fh);color:var(--ink);margin:0;text-wrap:balance}
+h1{font-size:52px;line-height:1.15;font-weight:700}
+h2{font-size:42px;line-height:1.15;font-weight:700}
+h3{font-size:20px;line-height:1.3;font-weight:600}
+@media (max-width:767px){h1{font-size:36px}h2{font-size:30px}}
+.lead{font-size:18px;line-height:30px}
+.wrap{max-width:calc(var(--wrap) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
 .sec{padding:var(--sec) 0}
-.soft{background:var(--soft)}
-.dark{background:var(--dk);color:#fff}
-.mut{color:var(--mut)}
-.dark .mut{color:#b9c6bc}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:44px}
-.head p{margin:0;color:var(--mut)}
-.center{text-align:center;max-width:720px;margin:0 auto 44px}
-.center p{color:var(--mut)}
-.smp{display:inline-block;font:700 10px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;background:#fff3c7;color:#7a5b00;border-radius:3px;padding:3px 5px;vertical-align:middle;margin-left:6px;white-space:nowrap}
-:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.off{background:var(--off)}
+.dark{background:var(--dk);color:var(--on-dk)}
+.dark h1,.dark h2,.dark h3{color:#fff}
+.dark .box{color:var(--tx)}
+.dark .box h2,.dark .box h3{color:var(--ink)}
+.dark .box .smp{color:var(--grey)}
+.lbl{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 13px/1.4 var(--fb);letter-spacing:2.2px;text-transform:uppercase;color:var(--r)}
+.lbl::before{content:"";flex:none;width:28px;height:2px;background:currentColor}
+.dark .lbl{color:#E9A9A4}
+.head{margin-bottom:var(--head)}
+.head h2{margin-bottom:14px}
+.head p{margin:0;max-width:62ch}
+.head-c{text-align:center}
+.head-c .lbl{justify-content:center}
+.head-c p{margin:0 auto}
+.head-2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:var(--head)}
+.head-2 p{margin:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh)}
+.lift{transition:transform .2s ease,box-shadow .2s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:var(--sh-h)}
+.pad{padding:var(--pad)}
+.img{border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover}
+.smp{font:500 12px/1 var(--fb);color:var(--grey);margin-left:4px;white-space:nowrap;letter-spacing:0;text-transform:none}
+.dark .smp{color:rgba(245,247,250,.55)}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--rad-xs);background:#fff;padding:5px 10px;font:600 13px/1.3 var(--fb);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:var(--rad-ctl);border:1px solid transparent;font:600 15.5px/1.2 var(--fi);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-r{background:var(--r);color:#fff}.btn-r:hover{background:var(--r-h)}
+.btn-g{background:var(--g);color:#fff}.btn-g:hover{background:var(--g-h)}
+.btn-o{background:#fff;color:var(--ink);border-color:#D6D3CA}.btn-o:hover{border-color:var(--ink)}
+.btn-ol{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.btn-ol:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.link{display:inline-flex;align-items:center;gap:8px;font:600 15px/1.2 var(--fi);color:var(--r);text-decoration:none}
+.link svg{width:16px;height:16px;transition:transform .2s}
+.link:hover svg{transform:translateX(3px)}
+.f{margin-bottom:14px}
+.f label,.f .fl{display:block;font:600 14px/1.3 var(--fb);color:var(--ink);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;min-height:50px;border:1px solid #DAD7CE;border-radius:var(--rad-ctl);padding:12px 14px;font:500 16px/1.3 var(--fb);color:var(--ink);background:#fff}
+.f input::placeholder{color:#9A9EA7}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--g);outline:3px solid rgba(40,71,37,.14);outline-offset:0}
+.ferr{color:var(--r);font-weight:600;font-size:14px;margin:0 0 12px}
+.fine{font-size:13px;line-height:20px;color:var(--grey);margin:14px 0 0}
+.stars{display:inline-flex;gap:3px}
+.stars svg{width:18px;height:18px;fill:var(--star)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+details.box{margin-bottom:12px;box-shadow:var(--sh)}
+summary{list-style:none;cursor:pointer;position:relative;padding:20px 64px 20px var(--pad);font:600 17px/1.45 var(--fb);color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:22px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:var(--rad-xs);background:var(--off) linear-gradient(var(--ink),var(--ink)) center/11px 2px no-repeat;border:1px solid var(--line)}
+summary::before{content:"";position:absolute;right:35px;top:50%;width:2px;height:11px;margin-top:-5.5px;background:var(--ink);z-index:1;transition:transform .2s}
+details[open] summary::before{transform:scaleY(0)}
+details .ans{padding:0 var(--pad) 22px;margin:0}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:99;background:#fff;padding:10px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:8px;font:700 16px/1 var(--h);letter-spacing:-.01em;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
-.btn svg{width:18px;height:18px;flex:none;transition:transform .2s}
-.btn:hover svg{transform:translateX(3px)}
-.btn-y{background:var(--y);color:var(--ink)}
-.btn-y:hover{background:var(--y2);box-shadow:0 4px 14px rgba(242,195,26,.35)}
-.btn-line{border-color:currentColor;background:transparent}
-.btn-line:hover{background:rgba(255,255,255,.1)}
-.btn-dk{background:var(--dk);color:#fff}
-.btn-dk:hover{background:var(--g)}
-.btn-w{background:#fff;color:var(--ink);border-color:var(--ink)}
-.btn-w:hover{background:var(--ink);color:#fff}
-.more{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;font:700 15px var(--h);text-decoration:none}
-.more i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dk);color:#fff;transition:background .2s,color .2s}
-.more:hover i{background:var(--y);color:var(--ink)}
-.more svg{width:15px;height:15px}
-
-/* top */
-.note{background:#fff3c7;color:#5f4700;font-size:13px;text-align:center;padding:6px var(--gut)}
-.util{background:var(--dk);color:#c9d3cb;font-size:14px}
+.util{background:var(--off);border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
 .util .wrap{display:flex;align-items:center;gap:24px;min-height:42px;flex-wrap:wrap}
-.util a{text-decoration:none}.util a:hover{color:#fff}
-.util .r{margin-left:auto;display:flex;gap:18px}
-.hdr{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:28px;min-height:78px}
+.util a{text-decoration:none}.util a:hover{color:var(--r)}
+.util .r{margin-left:auto}
+.hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;min-height:80px}
 .logo img{height:50px;width:auto}
-.nav{display:flex;gap:24px;margin-left:auto}
-.nav a{text-decoration:none;font-weight:600;font-size:16px;color:var(--ink2)}
-.nav a:hover{color:var(--g);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--y)}
-.hcall{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;font:700 16px var(--h);text-decoration:none}
-.hcall svg{width:18px;height:18px}
-.hcall:hover{background:var(--ink);color:#fff}
-.hdr .btn{min-height:46px}
-.menu{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:700 15px var(--h);cursor:pointer}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{text-decoration:none;font:500 15.5px/1.2 var(--fb);color:var(--ink)}
+.nav a:hover{color:var(--r)}
+.hdr .btn{padding:13px 22px}
+.menu{display:none;margin-left:auto;padding:11px 16px;border:1px solid #D6D3CA;border-radius:var(--rad-ctl);background:#fff;font:600 15px var(--fi);color:var(--ink);cursor:pointer}
+footer{background:var(--dk);color:var(--on-dk);font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:40px;padding:var(--sec) 0 48px}
+.fgrid .flogo{height:56px;width:auto;background:#fff;border-radius:var(--rad-xs);padding:6px 10px;margin-bottom:18px}
+footer h3{color:#fff;font-size:18px;margin-bottom:14px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.fb{border-top:1px solid rgba(255,255,255,.12);padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;line-height:22px}
+.fb .note{color:rgba(245,247,250,.55)}
+.cbar{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:1100px){
+  .nav,.hdr .hcall,.hdr .btn{display:none}
+  .menu{display:inline-flex}
+  .nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:var(--gut);right:var(--gut);top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh-h);padding:8px 20px}
+  .nav.open a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav.open a:last-child{border-bottom:0}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .head-2{grid-template-columns:minmax(0,1fr);gap:16px}
+  .cbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 12px;box-shadow:0 -8px 24px -12px rgba(21,23,28,.25)}
+  .cbar .btn{padding:14px 10px}
+  footer{padding-bottom:72px}
+}
+@media (max-width:767px){
+  .util .hide{display:none}
+  .ctas .btn{flex:1 1 100%}
+  .fgrid{grid-template-columns:1fr 1fr;gap:28px}
+  .fgrid>div:first-child{grid-column:span 2}
+}
+/* ==== end design system ==== */
 
-/* hero */
-.hero{position:relative;color:#fff;background:var(--dk)}
+/* Concept 2 · Local Pro: dark photo hero with the quote form card in view, then light sections. */
+.hcall{display:inline-flex;align-items:center;gap:8px;font:600 15.5px var(--fi);color:var(--ink);text-decoration:none}
+.hcall svg{width:18px;height:18px;color:var(--r)}
+.hcall:hover{color:var(--r)}
+.hero{position:relative;padding:var(--sec) 0}
 .hero-bg{position:absolute;inset:0;overflow:hidden}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,28,19,.95) 0%,rgba(15,28,19,.86) 48%,rgba(15,28,19,.55) 100%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding-top:clamp(44px,6vw,80px);padding-bottom:120px;align-items:center}
-.loc{font:700 13px/1.3 var(--h);letter-spacing:.08em;text-transform:uppercase;color:var(--y);margin-bottom:18px}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,35,26,.96) 0%,rgba(19,35,26,.9) 50%,rgba(19,35,26,.7) 100%)}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
 .hero h1{margin-bottom:20px}
-.hero p.lead{font-size:18.5px;color:#dbe3dc;max-width:56ch;margin-bottom:28px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
-.tags li{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);border-radius:6px;padding:7px 12px;font-size:14.5px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:15px}
-.chips span{color:#b9c6bc}
-.chips a{color:#fff;text-decoration:underline;text-decoration-color:rgba(242,195,26,.7);text-underline-offset:5px;font-weight:600}
-.chips a:hover{color:var(--y)}
-
-/* quote card */
-.qc{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft)}
-.tabs label{position:relative;text-align:center;padding:14px 8px;font:700 15px var(--h);cursor:pointer;color:var(--mut);border-bottom:3px solid transparent}
-.tabs input{position:absolute;opacity:0;pointer-events:none}
-.tabs label:has(input:checked){background:#fff;color:var(--ink);border-bottom-color:var(--y)}
-.tabs label:has(input:focus-visible){outline:3px solid var(--y);outline-offset:-3px}
-.qf{padding:24px 26px 26px}
-.qf h2{font-size:22px;margin-bottom:4px}
-.qf .sub{font-size:14.5px;color:var(--mut);margin-bottom:16px}
-.stp{font:700 13px var(--h);color:var(--g);margin-bottom:14px}
-.stp span{color:var(--mut);font-weight:600}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.f{margin-bottom:12px}
-.f label{display:block;font:700 12.5px/1.2 var(--h);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
-.f input,.f select,.f textarea{width:100%;min-height:48px;border:1.5px solid #d5d6cc;border-radius:8px;padding:10px 12px;font:16px var(--b);color:var(--ink);background:#fff}
-.f textarea{min-height:80px}
-.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--g);outline:3px solid rgba(40,71,37,.15);outline-offset:0}
+.hero .lead{max-width:56ch;margin-bottom:28px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid rgba(255,255,255,.22);border-radius:var(--rad-xs);padding:6px 12px;font:600 14px/1.4 var(--fb);color:#fff}
+.pop{margin-top:24px;font-size:15px}
+.pop a{color:#fff;font-weight:600;text-underline-offset:5px;margin-right:14px;text-decoration-color:rgba(255,255,255,.4)}
+.pop a:hover{text-decoration-color:#fff}
+.qc{padding:32px}
+.ftitle{font:600 26px/1.2 var(--fh);color:var(--ink);margin:0 0 6px}
+.qc .sub{font-size:15px;line-height:24px;margin-bottom:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--off);border:1px solid var(--line);border-radius:var(--rad-ctl);padding:4px;margin-bottom:20px}
+.seg label{position:relative;text-align:center;padding:10px 8px;border-radius:var(--rad-xs);font:600 14.5px/1.2 var(--fi);color:var(--tx);cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:#fff;color:var(--ink);box-shadow:0 2px 6px -2px rgba(21,23,28,.18)}
+.seg label:has(input:focus-visible){outline:3px solid var(--r);outline-offset:1px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px;font:600 13px/1 var(--fb);color:var(--tx)}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--g)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .radios{display:flex;gap:8px;flex-wrap:wrap}
-.radios label{display:flex;align-items:center;gap:6px;border:1.5px solid #d5d6cc;border-radius:8px;padding:9px 12px;font:600 15px var(--b);text-transform:none;letter-spacing:0;cursor:pointer}
-.radios label:has(input:checked){border-color:var(--g);background:#eef3ec}
-.qf .btn{width:100%}
-.qf .row2{display:grid;grid-template-columns:auto 1fr;gap:10px}
-.qf .fine{font-size:13px;color:var(--mut);margin:12px 0 0}
-.ferr{color:var(--r);font-weight:700;font-size:14px}
-
-/* credentials strip */
-.strip{position:relative;z-index:2;margin-top:-64px}
-.strip ul{list-style:none;margin:0;padding:0;background:#fff;border-radius:14px;box-shadow:var(--sh);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.strip li{padding:22px 20px;border-left:1px solid var(--line)}
+.radios label{display:flex;align-items:center;gap:6px;border:1px solid #DAD7CE;border-radius:var(--rad-ctl);padding:10px 14px;font:500 15px/1.2 var(--fb);color:var(--ink);cursor:pointer;margin:0}
+.radios label:has(input:checked){border-color:var(--g);background:#EEF3EC}
+.qc .btn{width:100%}
+.qc .row2{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.strip{margin-top:64px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:0}
+.strip li{padding:22px 24px;border-left:1px solid var(--line)}
 .strip li:first-child{border-left:0}
-.strip b{display:block;font:800 17px/1.25 var(--h);letter-spacing:-.01em}
-.strip li>span{display:block;font-size:14px;color:var(--mut);margin-top:4px}
-
-/* services */
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.sc{background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
-.sc:hover{box-shadow:var(--sh);transform:translateY(-3px)}
-.sc .ph{aspect-ratio:16/11;overflow:hidden}
-.sc img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.sc:hover img{transform:scale(1.04)}
-.sc .bd{padding:18px 18px 16px;display:flex;flex-direction:column;flex:1}
-.sc h3{margin-bottom:6px}
-.sc p{font-size:15.5px;color:var(--mut);flex:1;margin-bottom:14px}
-.sc .more{border-top:1px solid var(--line);padding-top:12px}
-.sc-cta{grid-column:span 2;background:var(--dk);color:#fff;border-radius:var(--rad);padding:30px;display:flex;flex-direction:column;justify-content:center;border-top:4px solid var(--y)}
-.sc-cta h3{font-size:26px;margin-bottom:10px}
-.sc-cta p{color:#c9d3cb}
-.sc-cta .ctas{display:flex;gap:10px;flex-wrap:wrap}
-
-/* about */
+.strip b{display:block;font:600 18px/1.3 var(--fh);color:var(--ink)}
+.strip li>span{display:block;font-size:14px;line-height:22px;margin-top:2px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.card{overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:var(--pad);display:flex;flex-direction:column;flex:1}
+.card h3{margin-bottom:8px}
+.card p{flex:1;margin-bottom:18px}
+.svc-cta{grid-column:span 2;background:var(--off);padding:40px;display:flex;flex-direction:column;justify-content:center}
+.svc-cta h3{font-size:26px;margin-bottom:10px}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
-.about .pic{position:relative}
-.about .pic img{border-radius:var(--rad);aspect-ratio:5/4;object-fit:cover;width:100%}
-.about .years{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.about .years div{border:1px solid var(--line);border-left:4px solid var(--y);border-radius:8px;padding:14px 16px;background:#fff}
-.about .years b{display:block;font:800 30px/1 var(--h);letter-spacing:-.02em}
-.about .years div>span{display:block;font-size:14px;color:var(--mut)}
-.about h2{margin-bottom:16px}
-.about blockquote{margin:0 0 18px;padding-left:18px;border-left:3px solid var(--y);color:var(--ink2)}
-.ticks{list-style:none;padding:0;margin:20px 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
-.ticks li{font-weight:600;font-size:15.5px;padding-left:20px;position:relative}
-.ticks li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:var(--y);transform:rotate(45deg)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-
-/* mid band */
-.mid{background:var(--dk2);color:#fff;border-radius:14px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.mid h2{font-size:clamp(24px,2.4vw,30px)}
-.mid p{margin:6px 0 0;color:#c9d3cb}
-
-/* comparison */
-.cmpw{overflow-x:auto;border-radius:var(--rad);border:1px solid #2c4433}
-table{width:100%;border-collapse:collapse}
-.cmp th,.cmp td{padding:15px 18px;text-align:left;border-bottom:1px solid #2c4433;font-size:16px}
-.cmp thead th{background:var(--y);color:var(--ink);font:800 15px var(--h)}
-.cmp tbody th{font-weight:700;color:#fff;width:28%}
-.cmp td{color:#c9d3cb}
-.cmp td.us{color:#fff;font-weight:600;background:rgba(242,195,26,.08)}
+.about .img{aspect-ratio:5/4}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--gap)}
+.years .box{padding:20px 24px}
+.years b{display:block;font:700 34px/1.1 var(--fh);color:var(--ink)}
+.years .box>span{display:block;font-size:14.5px;line-height:22px;margin-top:4px}
+.about h2{margin-bottom:18px}
+.quote{margin:0 0 20px;padding:4px 0 4px 20px;border-left:2px solid var(--r);color:var(--ink)}
+.ticks{list-style:none;margin:24px 0 28px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.ticks li{position:relative;padding-left:26px;color:var(--ink)}
+.ticks li::before{content:"";position:absolute;left:3px;top:8px;width:6px;height:11px;border:solid var(--g);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cmp th,.cmp td{padding:16px 22px;text-align:left;border-bottom:1px solid var(--line);font-size:15.5px;line-height:24px;vertical-align:top}
+.cmp thead th{background:var(--off);font:600 15px/1.3 var(--fi);color:var(--ink)}
+.cmp thead th.us{background:var(--g);color:#fff}
+.cmp tbody th{font-weight:600;color:var(--ink);width:26%}
+.cmp td.us{color:var(--ink);font-weight:600;background:#F4F7F3}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
-
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
-.st{background:#fff;border:1px solid var(--line);border-bottom:4px solid var(--y);border-radius:var(--rad);padding:0 22px 22px;position:relative}
-.st b{display:inline-block;background:var(--dk);color:#fff;font:800 15px var(--h);padding:8px 12px;border-radius:0 0 8px 8px;margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.st{padding:var(--pad)}
+.num{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--rad-ctl);background:var(--r-tint);color:var(--r);font:600 17px/1 var(--fh);margin-bottom:20px}
 .st h3{margin-bottom:8px}
-.st p{font-size:15.5px;color:var(--mut);margin:0}
-.steps-cta{display:flex;justify-content:center;gap:12px;margin-top:36px;flex-wrap:wrap}
-
-/* projects */
-.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pj{background:#fff;border-radius:var(--rad);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.pj .ph{aspect-ratio:3/2;overflow:hidden}
-.pj img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.pj:hover img{transform:scale(1.04)}
-.pj .bd{padding:18px}
-.pj h3{margin-bottom:6px}
-.pj p{font-size:15px;color:var(--mut);margin-bottom:12px}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pills span{font:700 13px var(--h);background:var(--soft);border-radius:20px;padding:6px 10px}
-.pills span:first-child{background:#fff3c7}
-
-/* before after */
-.ba{position:relative;aspect-ratio:21/9;overflow:hidden;border-radius:14px;--pos:50%;user-select:none;background:#ddd}
+.st p{margin:0}
+.after{display:flex;justify-content:center;margin-top:var(--head)}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.proj .ph{aspect-ratio:3/2}
+.proj .badge{align-self:flex-start}
+.ba{position:relative;aspect-ratio:21/9;--pos:50%;user-select:none;background:var(--off)}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba .bf{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .ba .bf img{filter:grayscale(.6) sepia(.3) contrast(.85) brightness(.88)}
-.ba .hd{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--y);pointer-events:none}
-.ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--y);box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff linear-gradient(var(--ink),var(--ink)) center/2px 14px no-repeat;border:1px solid var(--line);box-shadow:var(--sh)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
-.ba .lb{position:absolute;bottom:16px;font:800 13px var(--h);letter-spacing:.06em;text-transform:uppercase;background:var(--dk);color:#fff;padding:8px 12px;border-radius:6px}
-.ba .l1{left:16px}.ba .l2{right:16px;background:var(--y);color:var(--ink)}
-.cap{font-size:14px;color:var(--mut);margin-top:12px;text-align:center}
-
-/* case */
-.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.cs{background:#fff;border-radius:var(--rad);padding:26px;box-shadow:var(--sh);border-top:4px solid var(--r)}
-.cs:nth-child(2){border-top-color:var(--y)}
-.cs:nth-child(3){border-top-color:var(--g)}
-.cs h3{font-size:21px;margin-bottom:10px}
-.cs p{font-size:16px;color:var(--ink2);margin:0}
-
-/* prices */
-.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
-.pt{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line)}
-.pt th,.pt td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:16px}
-.pt thead th{background:var(--dk);color:#fff;font:800 14px var(--h);letter-spacing:.02em}
-.pt tbody tr:nth-child(even){background:var(--soft)}
-.pt td{font-weight:700;white-space:nowrap}
-.pnote{font-size:14px;color:var(--mut);margin-top:12px}
-.cost h3{font-size:22px;margin-bottom:14px}
-.cost dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
-.cost dt{font:800 16px var(--h);padding-top:12px;border-top:2px solid var(--ink)}
-.cost dd{margin:4px 0 0;font-size:15px;color:var(--mut)}
-
-/* areas */
-.areas{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:start}
-.sub{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;padding:0;list-style:none}
-.sub a{display:inline-block;border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:8px 13px;font-weight:600;font-size:15px;text-decoration:none;transition:border-color .2s,background .2s}
-.sub a:hover{border-color:var(--g);background:#eef3ec}
+.ba .badge{position:absolute;bottom:16px}
+.ba .l1{left:16px}.ba .l2{right:16px}
+.cap{font-size:14px;color:var(--grey);margin:14px 0 0;text-align:center}
+.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.case .box{padding:var(--pad)}
+.case h3{margin-bottom:8px}
+.case p{margin:0}
+.case .k{display:block;font:600 13px/1 var(--fb);letter-spacing:1.6px;text-transform:uppercase;color:var(--r);margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:start}
+.pt th,.pt td{padding:15px 22px;text-align:left;border-bottom:1px solid var(--line);font-size:15.5px;line-height:24px}
+.pt thead th{background:var(--off);font:600 14.5px/1.3 var(--fi);color:var(--ink)}
+.pt tbody th{font-weight:500;color:var(--tx)}
+.pt td{font-weight:600;color:var(--ink);white-space:nowrap}
+.pt tr:last-child th,.pt tr:last-child td{border-bottom:0}
+.pnote{font-size:14px;line-height:22px;margin:14px 0 0}
+.cost h3{margin-bottom:16px}
+.cost dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.cost dt{font:600 16px/1.3 var(--fb);color:var(--ink)}
+.cost dd{margin:2px 0 0;font-size:15px;line-height:24px}
+.areas{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:center}
 .areas h2{margin-bottom:16px}
-.map{border-radius:14px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/3;background:var(--soft)}
+.subs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0;padding:0;list-style:none}
+.subs a{display:inline-block;border:1px solid var(--line);border-radius:var(--rad-xs);background:#fff;padding:8px 14px;font:600 14.5px/1.3 var(--fb);color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s}
+.subs a:hover{border-color:var(--r);color:var(--r)}
+.map{aspect-ratio:4/3;background:var(--off)}
 .map iframe{width:100%;height:100%;border:0;display:block}
-
-/* reviews */
-.rv{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:32px;align-items:center}
-.agg{text-align:center}
-.agg b{display:block;font:800 64px/1 var(--h);letter-spacing:-.03em}
-.stars{display:inline-flex;gap:3px;margin:8px 0}
-.stars svg{width:20px;height:20px;fill:var(--y)}
-.agg p{font-size:15px;color:var(--mut);margin:0}
-.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.rc{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:20px}
-.rc .stars svg{width:16px;height:16px}
-.rc p{font-size:15.5px;margin:6px 0 12px}
-.rc small{font-size:14px;color:var(--mut)}
-.rc small b{color:var(--ink)}
-
-/* credentials */
-.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.cr{border:1px solid var(--line);border-top:4px solid var(--y);border-radius:var(--rad);padding:26px;background:#fff}
-.cr.dk{background:var(--dk);color:#fff;border-color:var(--dk);border-top-color:var(--y)}
-.cr small{display:block;font:800 12px var(--h);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
-.cr.dk small{color:#b9c6bc}
-.cr h3{font-size:21px;margin-bottom:8px}
-.cr p{font-size:15.5px;margin:0;color:var(--mut)}
-.cr.dk p{color:#c9d3cb}
-
-/* blog */
-.blog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.bp{background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:box-shadow .25s}
-.bp:hover{box-shadow:var(--sh)}
-.bp .ph{aspect-ratio:16/10;overflow:hidden}
-.bp img{width:100%;height:100%;object-fit:cover}
-.bp .bd{padding:18px}
-.bp small{font:700 12px var(--h);letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
-.bp h3{margin:8px 0 10px}
-.bp span{font:700 14px var(--h);color:var(--r)}
-
-/* faq */
-.faqg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start}
-.help{background:var(--dk);color:#fff;border-radius:14px;padding:28px;border-top:4px solid var(--y);position:sticky;top:110px}
-.help h3{font-size:22px;margin-bottom:8px}
-.help p{color:#c9d3cb;font-size:15.5px}
-.help .btn{width:100%;margin-top:10px}
-details{background:#fff;border:1px solid var(--line);border-radius:var(--rad);margin-bottom:10px;transition:border-color .2s}
-details[open]{border-color:var(--y);box-shadow:var(--sh)}
-summary{list-style:none;cursor:pointer;padding:17px 54px 17px 20px;font:700 17px/1.35 var(--h);position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:16px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--soft) linear-gradient(var(--ink),var(--ink)) center/10px 2px no-repeat}
-summary::before{content:"";position:absolute;right:27px;top:50%;width:2px;height:10px;margin-top:-5px;background:var(--ink);z-index:1;transition:transform .2s}
-details[open] summary::before{transform:scaleY(0)}
-details[open] summary::after{background-color:var(--y)}
-details p{padding:0 20px 18px;margin:0;color:var(--ink2);font-size:16px}
-
-/* final */
-.final{background:var(--soft);border-radius:18px;padding:clamp(36px,5vw,64px);text-align:center;border:1px solid var(--line)}
+.band{text-align:center}
+.band h2{margin-bottom:12px}
+.band p{max-width:54ch;margin:0 auto 28px}
+.band .ctas{justify-content:center}
+.rv{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--gap)}
+.agg{padding:var(--pad);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.agg b{font:700 60px/1 var(--fh);color:var(--ink);margin-bottom:10px}
+.agg p{margin:10px 0 0;font-size:15px;line-height:24px}
+.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.rc{padding:var(--pad)}
+.rc p{color:var(--ink);margin:12px 0 14px}
+.rc small{font-size:14px;color:var(--grey)}
+.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.cr{padding:var(--pad)}
+.cr small{display:block;font:600 12px/1 var(--fb);letter-spacing:1.6px;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.cr h3{margin-bottom:8px}
+.cr p{margin:0}
+.blog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.blog a.card{text-decoration:none}
+.blog small{font:600 12px/1 var(--fb);letter-spacing:1.6px;text-transform:uppercase;color:var(--r);margin-bottom:10px}
+.blog h3{margin-bottom:16px;flex:1}
+.faqg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.faqg h2{margin-bottom:16px}
+.help{padding:var(--pad);margin-top:28px;position:sticky;top:112px}
+.help h3{margin-bottom:6px}
+.help .btn{width:100%;margin-top:12px}
+.final{padding:56px var(--pad);text-align:center}
 .final h2{margin-bottom:12px}
-.final p{color:var(--mut);max-width:56ch;margin:0 auto 26px}
+.final p{max-width:56ch;margin:0 auto 28px}
 .final .ctas{justify-content:center}
-.final small{display:block;margin-top:18px;color:var(--mut);font-size:14px}
-
-/* footer */
-footer{background:var(--dk);color:#c9d3cb;font-size:15.5px}
-.fg4{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:36px;padding:72px 0 48px}
-.fg4 img{height:54px;width:auto;background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:16px}
-footer h3{font:800 16px var(--h);color:#fff;margin-bottom:14px}
-footer ul{list-style:none;padding:0;margin:0}
-footer li{margin-bottom:8px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--y)}
-.fb{border-top:1px solid #2c4433;padding:20px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
-.cbar{display:none}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-
 @media (max-width:1100px){
-  .nav,.hcall{display:none}
-  .menu{display:inline-flex;align-items:center}
-  .hdr .btn{display:none}
-  .nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#fff;padding:6px var(--gut) 14px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
-  .nav.open a{padding:12px 0;border-bottom:1px solid var(--line)}
-  .svc{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .sc-cta{grid-column:span 2}
-  .strip ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .strip li:nth-child(4){border-left:0}
   .strip li:nth-child(n+4){border-top:1px solid var(--line)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fg4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rv{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:860px){
-  body{font-size:16px}
-  .util .hide{display:none}
-  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-bottom:96px}
-  .head,.about,.pgrid,.areas,.faqg{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-grid,.about,.pgrid,.areas,.faqg{grid-template-columns:minmax(0,1fr);gap:40px}
   .svc,.proj,.blog,.cred,.case,.rcards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .help{position:static}
   .ba{aspect-ratio:4/3}
-  .cbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:50;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
-  .cbar a{min-height:56px;display:flex;align-items:center;justify-content:center;font:800 16px var(--h);text-decoration:none}
-  .cbar a:first-child{background:var(--dk);color:#fff}
-  .cbar a:last-child{background:var(--y);color:var(--ink)}
-  footer{padding-bottom:56px}
 }
-@media (max-width:600px){
-  .svc,.proj,.blog,.cred,.case,.rcards,.steps,.fg,.ticks,.cost dl{grid-template-columns:minmax(0,1fr)}
-  .sc-cta{grid-column:auto}
-  .strip ul{grid-template-columns:1fr 1fr}
-  .strip li{border-left:0!important;border-top:1px solid var(--line);padding:16px}
+@media (max-width:767px){
+  .hero-grid{gap:36px}
+  .qc{padding:24px 20px}
+  .svc,.proj,.blog,.cred,.case,.rcards,.steps,.ticks,.cost dl{grid-template-columns:minmax(0,1fr)}
+  .fg{grid-template-columns:minmax(0,1fr)}
+  .svc-cta{grid-column:auto;padding:var(--pad)}
+  .strip{grid-template-columns:1fr 1fr;margin-top:40px}
+  .strip li{border-left:0!important;border-top:1px solid var(--line);padding:16px 18px}
   .strip li:nth-child(odd){border-right:1px solid var(--line)}
   .strip li:first-child,.strip li:nth-child(2){border-top:0}
   .strip li:last-child{grid-column:span 2;border-right:0}
-  .ctas .btn{flex:1 1 100%}
-  .mid{padding:26px}
-  .fg4{grid-template-columns:1fr 1fr}
-  .fg4>div:first-child{grid-column:span 2}
-  .sc{flex-direction:row}
-  .sc .ph{width:38%;flex:none;aspect-ratio:auto}
-  .sc .bd{padding:14px}
-  .sc p{font-size:14.5px;margin-bottom:10px}
-  .sc .more{border:0;padding:0}
-  .cmp th,.cmp td{padding:12px 10px;font-size:14.5px}
+  .final{padding:40px var(--pad)}
+  .cmp th,.cmp td,.pt th,.pt td{padding:13px 14px;font-size:14.5px}
+  .agg b{font-size:52px}
+  .svc .card{flex-direction:row}
+  .svc .card .ph{width:34%;flex:none;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
+  .svc .card .bd{padding:18px 18px 16px}
+  .svc .card p{font-size:15px;line-height:24px;margin-bottom:10px}
+  .pop{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="note">Design sample for SP Painting. Items marked <b>sample</b> are placeholders until the real details are confirmed.</div>
 <div class="util">
   <div class="wrap">
     <a href="mailto:sppainting.remodeling@gmail.com">sppainting.remodeling@gmail.com</a>
-    <span class="hide">Mon to Fri 7am to 5pm, Sat 8am to 1pm <span class="smp">sample</span></span>
-    <span class="r"><a href="https://www.facebook.com/people/Superior-Plus-Painting-Remodeling-Services/100075874374049/" target="_blank" rel="noopener">Facebook</a></span>
+    <span class="hide">Mon to Fri 7am to 5pm, Sat 8am to 1pm <span class="smp">(sample)</span></span>
+    <a class="r" href="https://www.facebook.com/people/Superior-Plus-Painting-Remodeling-Services/100075874374049/" target="_blank" rel="noopener">Facebook</a>
   </div>
 </div>
 <header class="hdr">
   <div class="wrap">
     <a class="logo" href="./" aria-label="SP Painting home"><img src="../../assets/logo/sp-logo.png" alt="Superior Plus Painting &amp; Remodeling logo" width="400" height="152"></a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services">Services</a><a href="#work">Our work</a><a href="#prices">Prices</a><a href="#areas">Areas</a><a href="#faq">FAQ</a>
-    </nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#prices">Prices</a><a href="#areas">Areas</a><a href="#faq">FAQ</a></nav>
     <a class="hcall" href="tel:+61470234567"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0470 234 567</a>
-    <a class="btn btn-y" href="#quote">Get a Free Quote</a>
+    <a class="btn btn-r" href="#quote">Get a Free Quote</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
 
 <main id="main">
-<section class="hero">
+<section class="hero dark">
   <div class="hero-bg"><img src="https://images.unsplash.com/photo-1574359411659-15573a27fd0c?auto=format&amp;fit=crop&amp;w=1920&amp;h=1080&amp;q=70" alt="" width="1920" height="1080" fetchpriority="high"></div>
   <div class="wrap">
-    <div>
-      <p class="loc">SP Painting · Melbourne, VIC</p>
-      <h1>Professional Painting Services in Melbourne for Homes, Strata and Shops</h1>
-      <p class="lead">SP Painting provides professional painting services in Melbourne with our own painters, proper prep and a written quote you can hold us to. Interiors, exteriors, roofs, fences and decks, plus after-hours commercial work.</p>
-      <div class="ctas">
-        <a class="btn btn-y" href="#quote">Get a Free Painting Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-line" href="tel:+61470234567">Call 0470 234 567</a>
+    <div class="hero-grid">
+      <div>
+        <p class="lbl">SP Painting · Melbourne, VIC</p>
+        <h1>Professional Painting Services in Melbourne for Homes, Strata and Shops</h1>
+        <p class="lead">SP Painting provides professional painting services in Melbourne with our own painters, proper prep and a written quote you can hold us to. Interiors, exteriors, roofs, fences and decks, plus after-hours commercial work.</p>
+        <div class="ctas">
+          <a class="btn btn-r" href="#quote">Get a Free Painting Quote</a>
+          <a class="btn btn-ol" href="tel:+61470234567">Call 0470 234 567</a>
+        </div>
+        <ul class="tags"><li>Our own painters</li><li>Written, itemised quotes</li><li>Fully insured <span class="smp">(sample)</span></li><li>5-year warranty <span class="smp">(sample)</span></li></ul>
+        <p class="pop">Popular: <a href="#svc-interior">Interior</a><a href="#svc-exterior">Exterior</a><a href="#svc-roof">Roofs</a><a href="#svc-fence">Fences and decks</a><a href="#svc-commercial">Commercial</a></p>
       </div>
-      <ul class="tags">
-        <li>Our own painters</li><li>Written, itemised quotes</li><li>Fully insured <span class="smp">sample</span></li><li>5-year warranty <span class="smp">sample</span></li>
-      </ul>
-      <div class="chips"><span>Popular:</span><a href="#svc-interior">Interior painting</a><a href="#svc-exterior">Exterior painting</a><a href="#svc-roof">Roofs</a><a href="#svc-fence">Fences and decks</a><a href="#svc-commercial">Commercial</a></div>
-    </div>
-    <div class="qc" id="quote">
-      <div class="tabs" role="radiogroup" aria-label="Type of property">
-        <label><input type="radio" name="kind" value="home" checked form="qf">Home</label>
-        <label><input type="radio" name="kind" value="business" form="qf">Business or strata</label>
-      </div>
-      <form class="qf" id="qf" novalidate>
-        <h2>Get your free quote</h2>
+      <div class="qc box" id="quote">
+        <p class="ftitle" role="heading" aria-level="2">Get your free quote</p>
         <p class="sub">Two quick steps. We call back within one business day.</p>
-        <p class="stp">Step <span class="n">1</span> of 2 <span class="lbl">· The job</span></p>
-        <div data-step="1">
-          <div class="f"><label for="q-svc">What needs painting?</label>
-            <select id="q-svc" name="service" required><option value="">Choose a service</option><option>Interior painting</option><option>Exterior painting</option><option>Interior and exterior</option><option>Roof painting</option><option>Fence or deck</option><option>Wallpaper or plaster repairs</option><option>Commercial or strata</option><option>Something else</option></select></div>
-          <div class="fg">
-            <div class="f"><label for="q-sub">Suburb</label><input id="q-sub" name="suburb" placeholder="e.g. Kew" autocomplete="address-level2" required></div>
-            <div class="f"><label for="q-when">Timing</label><select id="q-when" name="timing"><option>As soon as possible</option><option>Within a month</option><option>1 to 3 months</option><option>Just planning</option></select></div>
-          </div>
-          <p class="ferr" hidden>Choose a service and add your suburb.</p>
-          <button class="btn btn-y" type="button" data-go="2">Continue to Contact Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="seg" role="radiogroup" aria-label="Type of property">
+          <label><input type="radio" name="kind" value="home" checked form="qf">Home</label>
+          <label><input type="radio" name="kind" value="business" form="qf">Business or strata</label>
         </div>
-        <div data-step="2" hidden>
-          <div class="fg">
-            <div class="f"><label for="q-name">Full name</label><input id="q-name" name="name" autocomplete="name" required></div>
-            <div class="f"><label for="q-ph">Phone</label><input id="q-ph" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx" required></div>
+        <form id="qf" novalidate>
+          <div class="prog" aria-live="polite"><span>Step <span class="n">1</span> of 2</span><i class="on"></i><i class="b2"></i></div>
+          <div data-step="1">
+            <div class="f"><label for="q-svc">What needs painting?</label>
+              <select id="q-svc" name="service" required><option value="">Choose a service</option><option>Interior painting</option><option>Exterior painting</option><option>Interior and exterior</option><option>Roof painting</option><option>Fence or deck</option><option>Wallpaper or plaster repairs</option><option>Commercial or strata</option><option>Something else</option></select></div>
+            <div class="fg">
+              <div class="f"><label for="q-sub">Suburb</label><input id="q-sub" name="suburb" placeholder="e.g. Kew" autocomplete="address-level2" required></div>
+              <div class="f"><label for="q-when">Timing</label><select id="q-when" name="timing"><option>As soon as possible</option><option>Within a month</option><option>1 to 3 months</option><option>Just planning</option></select></div>
+            </div>
+            <p class="ferr" hidden>Choose a service and add your suburb.</p>
+            <button class="btn btn-r" type="button" data-go="2">Continue to Contact Details</button>
           </div>
-          <div class="f"><label for="q-em">Email</label><input id="q-em" name="email" type="email" autocomplete="email" required></div>
-          <div class="f"><span class="f-l" style="display:block;font:700 12.5px var(--h);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">Best way to reach you</span>
-            <div class="radios"><label><input type="radio" name="contact" value="call" checked>Call</label><label><input type="radio" name="contact" value="text">Text</label><label><input type="radio" name="contact" value="email">Email</label></div></div>
-          <div class="row2"><button class="btn btn-w" type="button" data-go="1">Back</button><button class="btn btn-y" type="submit">Request My Written Quote</button></div>
-        </div>
-        <div class="done" hidden><h3>Thanks, request received.</h3><p class="sub">Design sample only, nothing was sent. On the live site this goes straight to SP Painting.</p></div>
-        <p class="fine">Your details are only used to quote this job.</p>
-      </form>
+          <div data-step="2" hidden>
+            <div class="fg">
+              <div class="f"><label for="q-name">Full name</label><input id="q-name" name="name" autocomplete="name" required></div>
+              <div class="f"><label for="q-ph">Phone</label><input id="q-ph" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx" required></div>
+            </div>
+            <div class="f"><label for="q-em">Email</label><input id="q-em" name="email" type="email" autocomplete="email" required></div>
+            <div class="f"><span class="fl">Best way to reach you</span>
+              <div class="radios"><label><input type="radio" name="contact" value="call" checked>Call</label><label><input type="radio" name="contact" value="text">Text</label><label><input type="radio" name="contact" value="email">Email</label></div></div>
+            <div class="row2"><button class="btn btn-o" type="button" data-go="1">Back</button><button class="btn btn-r" type="submit">Request My Written Quote</button></div>
+          </div>
+          <div class="done" hidden><h3>Thanks, request received.</h3><p class="fine">Design sample only, nothing was sent. On the live site this goes straight to SP Painting.</p></div>
+          <p class="fine">Your details are only used to quote this job.</p>
+        </form>
+      </div>
     </div>
+    <ul class="strip box" aria-label="Credentials">
+      <li><b>Dulux Accredited</b><span>Accredited painter <span class="smp">(sample)</span></span></li>
+      <li><b>Master Painters</b><span>Victoria member <span class="smp">(sample)</span></span></li>
+      <li><b>$20M insured</b><span>Public liability <span class="smp">(sample)</span></span></li>
+      <li><b>Police-checked</b><span>Every painter <span class="smp">(sample)</span></span></li>
+      <li><b>4.9 on Google</b><span>120+ reviews <span class="smp">(sample)</span></span></li>
+    </ul>
   </div>
 </section>
-
-<div class="wrap strip">
-  <ul aria-label="Credentials">
-    <li><b>Dulux Accredited</b><span>Accredited painter <span class="smp">sample</span></span></li>
-    <li><b>Master Painters</b><span>Victoria member <span class="smp">sample</span></span></li>
-    <li><b>$20M insured</b><span>Public liability <span class="smp">sample</span></span></li>
-    <li><b>Police-checked</b><span>Every painter <span class="smp">sample</span></span></li>
-    <li><b>4.9 on Google</b><span>120+ reviews <span class="smp">sample</span></span></li>
-  </ul>
-</div>
 
 <section class="sec" id="services" aria-labelledby="svc-t">
   <div class="wrap">
-    <div class="head">
-      <h2 id="svc-t">Professional Painting Services in Melbourne, Inside and Out</h2>
+    <div class="head-2">
+      <div><p class="lbl">Our services</p><h2 id="svc-t">Professional Painting Services in Melbourne, Inside and Out</h2></div>
       <p>From one bedroom to a full strata repaint. Every job gets the same prep: wash, fill, sand, spot-prime, then two top coats.</p>
     </div>
     <div class="svc">
-      <article class="sc" id="svc-interior"><div class="ph"><img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="White living room with coffered ceiling after interior painting" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Interior Painting</h3><p>Walls, ceilings, cornices and woodwork in low-odour paint.</p><a class="more" href="/interior-painting/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc" id="svc-exterior"><div class="ph"><img src="https://images.unsplash.com/photo-1574359411659-15573a27fd0c?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="Painters on ladders repainting weatherboards" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Exterior Painting</h3><p>Weatherboards, render, brick, eaves and gutters.</p><a class="more" href="/exterior-painting/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc"><div class="ph"><img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="Bungalow with verandah ready for a repaint" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Residential Painting</h3><p>Whole-house repaints, rentals and pre-sale refreshes.</p><a class="more" href="/residential-painting/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc" id="svc-commercial"><div class="ph"><img src="https://images.unsplash.com/photo-1734475318787-b2b737296469?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="Painters working on a shopfront" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Commercial Painting</h3><p>Shops, offices, clinics and strata, after hours if needed.</p><a class="more" href="/commercial-painting/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc" id="svc-roof"><div class="ph"><img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="House with a freshly painted red metal roof" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Roof Painting</h3><p>Tile and Colorbond, cleaned, sealed and recoated.</p><a class="more" href="/roof-painting/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc" id="svc-fence"><div class="ph"><img src="https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="White picket fence outside a weatherboard home" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Fence Painting</h3><p>Paling, picket and Colorbond, sprayed or brushed.</p><a class="more" href="/fence-painting/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc"><div class="ph"><img src="https://images.unsplash.com/photo-1656646549633-80ad4bd2ab40?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="Freshly oiled timber deck" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Deck Painting &amp; Staining</h3><p>Sanded, cleaned and oiled or stained.</p><a class="more" href="/deck-painting-staining/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc"><div class="ph"><img src="https://images.unsplash.com/photo-1617104551722-3b2d51366400?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="Room with patterned wallpaper" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Wallpaper Removal</h3><p>Steamed off, glue washed back, walls sealed.</p><a class="more" href="/wallpaper-removal/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc"><div class="ph"><img src="https://images.unsplash.com/photo-1630699144867-37acec97df5a?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="Room with repaired and repainted plaster walls" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Plaster Repairs</h3><p>Cracks, holes and cornices fixed before painting.</p><a class="more" href="/plaster-repairs/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <article class="sc"><div class="ph"><img src="https://images.unsplash.com/photo-1652829069834-2c05031199c5?auto=format&amp;fit=crop&amp;w=640&amp;h=440&amp;q=70" alt="Painter with a roller and tray" width="640" height="440" loading="lazy"></div><div class="bd"><h3>Other Property Services</h3><p>Pressure washing, caulking, small repairs.</p><a class="more" href="/additional-property-services/">View service <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-      <div class="sc-cta">
+      <article class="card box lift" id="svc-interior"><div class="ph"><img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="White living room with coffered ceiling after interior painting" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Interior Painting</h3><p>Walls, ceilings, cornices and woodwork in low-odour paint.</p><a class="link" href="/interior-painting/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift" id="svc-exterior"><div class="ph"><img src="https://images.unsplash.com/photo-1574359411659-15573a27fd0c?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Painters on ladders repainting weatherboards" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Exterior Painting</h3><p>Weatherboards, render, brick, eaves and gutters.</p><a class="link" href="/exterior-painting/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift"><div class="ph"><img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Bungalow with verandah ready for a repaint" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Residential Painting</h3><p>Whole-house repaints, rentals and pre-sale refreshes.</p><a class="link" href="/residential-painting/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift" id="svc-commercial"><div class="ph"><img src="https://images.unsplash.com/photo-1734475318787-b2b737296469?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Painters working on a shopfront" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Commercial Painting</h3><p>Shops, offices, clinics and strata, after hours if needed.</p><a class="link" href="/commercial-painting/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift" id="svc-roof"><div class="ph"><img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="House with a freshly painted red metal roof" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Roof Painting</h3><p>Tile and Colorbond, cleaned, sealed and recoated.</p><a class="link" href="/roof-painting/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift" id="svc-fence"><div class="ph"><img src="https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="White picket fence outside a weatherboard home" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Fence Painting</h3><p>Paling, picket and Colorbond, sprayed or brushed.</p><a class="link" href="/fence-painting/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift"><div class="ph"><img src="https://images.unsplash.com/photo-1656646549633-80ad4bd2ab40?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Freshly oiled timber deck" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Deck Painting &amp; Staining</h3><p>Sanded, cleaned and oiled or stained.</p><a class="link" href="/deck-painting-staining/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift"><div class="ph"><img src="https://images.unsplash.com/photo-1617104551722-3b2d51366400?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Room with patterned wallpaper" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Wallpaper Removal</h3><p>Steamed off, glue washed back, walls sealed.</p><a class="link" href="/wallpaper-removal/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift"><div class="ph"><img src="https://images.unsplash.com/photo-1630699144867-37acec97df5a?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Room with repaired and repainted plaster walls" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Plaster Repairs</h3><p>Cracks, holes and cornices fixed before painting.</p><a class="link" href="/plaster-repairs/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <article class="card box lift"><div class="ph"><img src="https://images.unsplash.com/photo-1652829069834-2c05031199c5?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Painter with a roller and tray" width="640" height="400" loading="lazy"></div><div class="bd"><h3>Other Property Services</h3><p>Pressure washing, caulking, small repairs.</p><a class="link" href="/additional-property-services/">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+      <div class="svc-cta box">
         <h3>Not sure what you need?</h3>
         <p>Tell us about the property and we'll suggest the right scope, including free colour advice.</p>
-        <div class="ctas"><a class="btn btn-y" href="#quote">Get a Free Quote</a><a class="btn btn-line" href="tel:+61470234567">Call 0470 234 567</a></div>
+        <div class="ctas"><a class="btn btn-r" href="#quote">Get a Free Quote</a><a class="btn btn-o" href="tel:+61470234567">Call 0470 234 567</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec soft" aria-labelledby="ab-t">
+<section class="sec off" aria-labelledby="ab-t">
   <div class="wrap about">
-    <div class="pic">
-      <img src="https://images.unsplash.com/photo-1742900280861-32bed068938b?auto=format&amp;fit=crop&amp;w=800&amp;h=640&amp;q=70" alt="SP Painting style painter rolling an exterior wall from a ladder" width="800" height="640" loading="lazy">
-      <div class="years"><div><b>2014</b><span>Painting Melbourne since <span class="smp">sample</span></span></div><div><b>850+</b><span>Properties painted <span class="smp">sample</span></span></div></div>
+    <div>
+      <div class="img"><img src="https://images.unsplash.com/photo-1742900280861-32bed068938b?auto=format&amp;fit=crop&amp;w=800&amp;h=640&amp;q=70" alt="SP Painting style painter rolling an exterior wall from a ladder" width="800" height="640" loading="lazy"></div>
+      <div class="years"><div class="box"><b>2014</b><span>Painting Melbourne since <span class="smp">(sample)</span></span></div><div class="box"><b>850+</b><span>Properties painted <span class="smp">(sample)</span></span></div></div>
     </div>
     <div>
+      <p class="lbl">About SP Painting</p>
       <h2 id="ab-t">Melbourne Painters Who Turn Up, Prep Properly and Clean Up</h2>
       <p>SP Painting is a local team of house painters and commercial painters. We quote every job in person, put the scope in writing and use the same crew from start to finish.</p>
-      <blockquote>Most paint jobs fail at the prep stage, so that's where we spend the time: washing, scraping, filling, sanding and priming before any colour goes on.</blockquote>
+      <p class="quote">Most paint jobs fail at the prep stage, so that's where we spend the time: washing, scraping, filling, sanding and priming before any colour goes on.</p>
       <ul class="ticks"><li>No subcontractors</li><li>Drop sheets and masking</li><li>Daily clean-up</li><li>Lead-safe on older homes</li><li>Free colour advice</li><li>Written defects check</li></ul>
-      <div class="ctas"><a class="btn btn-dk" href="/about/">More About SP Painting</a><a class="btn btn-w" href="tel:+61470234567">Call 0470 234 567</a></div>
+      <div class="ctas"><a class="btn btn-g" href="/about/">More About SP Painting</a><a class="btn btn-o" href="tel:+61470234567">Call 0470 234 567</a></div>
     </div>
   </div>
 </section>
 
-<section class="sec dark" aria-labelledby="cmp-t">
+<section class="sec" aria-labelledby="cmp-t">
   <div class="wrap">
-    <div class="center"><h2 id="cmp-t">SP Painting vs a Typical Painting Quote</h2><p class="mut">Compare more than the bottom line. This is what's included with us.</p></div>
-    <div class="cmpw">
+    <div class="head head-c"><p class="lbl">Compare quotes</p><h2 id="cmp-t">SP Painting vs a Typical Painting Quote</h2><p>Compare more than the bottom line. This is what's included with us.</p></div>
+    <div class="box tw">
       <table class="cmp">
-        <thead><tr><th scope="col">What's included</th><th scope="col">SP Painting</th><th scope="col">Typical painter</th></tr></thead>
+        <thead><tr><th scope="col">What's included</th><th scope="col" class="us">SP Painting</th><th scope="col">Typical painter</th></tr></thead>
         <tbody>
           <tr><th scope="row">Quote</th><td class="us">Written and itemised in 48 hours</td><td>Verbal or one line</td></tr>
           <tr><th scope="row">Painters</th><td class="us">Our own employees</td><td>Often subcontracted</td></tr>
           <tr><th scope="row">Surface prep</th><td class="us">Wash, fill, sand, prime, caulk</td><td>Light or skipped</td></tr>
           <tr><th scope="row">Coats</th><td class="us">Two top coats, listed on the quote</td><td>Not specified</td></tr>
           <tr><th scope="row">Protection and clean-up</th><td class="us">Every day</td><td>End of job</td></tr>
-          <tr><th scope="row">Warranty</th><td class="us">5 years in writing <span class="smp">sample</span></td><td>Verbal, if any</td></tr>
+          <tr><th scope="row">Warranty</th><td class="us">5 years in writing <span class="smp">(sample)</span></td><td>Verbal, if any</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="pr-t">
+<section class="sec off" aria-labelledby="pr-t">
   <div class="wrap">
-    <div class="center"><h2 id="pr-t">How Your Paint Job Works</h2><p>Simple, written down and on schedule.</p></div>
+    <div class="head head-c"><p class="lbl">Our process</p><h2 id="pr-t">How Your Paint Job Works</h2><p>Simple, written down and on schedule.</p></div>
     <div class="steps">
-      <div class="st"><b>01</b><h3>Request a quote</h3><p>Send the form or call. We book a time to see the property.</p></div>
-      <div class="st"><b>02</b><h3>On-site measure</h3><p>We check surfaces, talk colours and send a written quote within 48 hours.</p></div>
-      <div class="st"><b>03</b><h3>Prep and paint</h3><p>Protection, repairs, undercoat and two top coats. Tidy every day.</p></div>
-      <div class="st"><b>04</b><h3>Walk-through</h3><p>We fix anything on your list, then hand over the warranty.</p></div>
+      <div class="st box"><span class="num">01</span><h3>Request a quote</h3><p>Send the form or call. We book a time to see the property.</p></div>
+      <div class="st box"><span class="num">02</span><h3>On-site measure</h3><p>We check surfaces, talk colours and send a written quote within 48 hours.</p></div>
+      <div class="st box"><span class="num">03</span><h3>Prep and paint</h3><p>Protection, repairs, undercoat and two top coats. Tidy every day.</p></div>
+      <div class="st box"><span class="num">04</span><h3>Walk-through</h3><p>We fix anything on your list, then hand over the warranty.</p></div>
     </div>
-    <div class="steps-cta"><a class="btn btn-y" href="#quote">Get a Free Painting Quote</a><a class="btn btn-w" href="tel:+61470234567">Call 0470 234 567</a></div>
+    <div class="after"><div class="ctas"><a class="btn btn-r" href="#quote">Get a Free Painting Quote</a><a class="btn btn-o" href="tel:+61470234567">Call 0470 234 567</a></div></div>
   </div>
 </section>
 
-<section class="sec soft" id="work" aria-labelledby="wk-t">
+<section class="sec" id="work" aria-labelledby="wk-t">
   <div class="wrap">
-    <div class="head"><h2 id="wk-t">Recent Painting Projects Across Melbourne</h2><p>Real suburbs, real timeframes. Photos will be SP Painting's own once supplied.</p></div>
+    <div class="head-2"><div><p class="lbl">Recent projects</p><h2 id="wk-t">Recent Painting Projects Across Melbourne</h2></div><p>Real suburbs, real timeframes. Photos will be SP Painting's own once supplied.</p></div>
     <div class="proj">
-      <article class="pj"><div class="ph"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=70" alt="Weatherboard house with verandah after an exterior repaint" width="720" height="480" loading="lazy"></div><div class="bd"><h3>Hawthorn · Weatherboard exterior</h3><p>Scraped, primed and repainted with verandah and fretwork.</p><div class="pills"><span>11 days to complete</span><span>Sample</span></div></div></article>
-      <article class="pj"><div class="ph"><img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=70" alt="Bright living room after an interior repaint" width="720" height="480" loading="lazy"></div><div class="bd"><h3>Kew · Four-bedroom interior</h3><p>Walls, ceilings and cornices while the family stayed home.</p><div class="pills"><span>6 days to complete</span><span>Sample</span></div></div></article>
-      <article class="pj"><div class="ph"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=70" alt="Rendered double-storey home" width="720" height="480" loading="lazy"></div><div class="bd"><h3>Glen Waverley · Rendered double-storey</h3><p>Crack repairs, membrane coat and new trim colours.</p><div class="pills"><span>8 days to complete</span><span>Sample</span></div></div></article>
+      <article class="card box"><div class="ph"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=70" alt="Weatherboard house with verandah after an exterior repaint" width="720" height="480" loading="lazy"></div><div class="bd"><h3>Hawthorn · Weatherboard exterior</h3><p>Scraped, primed and repainted with verandah and fretwork.</p><span class="badge">11 days to complete <span class="smp">(sample)</span></span></div></article>
+      <article class="card box"><div class="ph"><img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=70" alt="Bright living room after an interior repaint" width="720" height="480" loading="lazy"></div><div class="bd"><h3>Kew · Four-bedroom interior</h3><p>Walls, ceilings and cornices while the family stayed home.</p><span class="badge">6 days to complete <span class="smp">(sample)</span></span></div></article>
+      <article class="card box"><div class="ph"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=70" alt="Rendered double-storey home" width="720" height="480" loading="lazy"></div><div class="bd"><h3>Glen Waverley · Rendered double-storey</h3><p>Crack repairs, membrane coat and new trim colours.</p><span class="badge">8 days to complete <span class="smp">(sample)</span></span></div></article>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="cs-t">
+<section class="sec off" aria-labelledby="cs-t">
   <div class="wrap">
-    <div class="ba" id="ba">
+    <div class="head head-c"><p class="lbl">Case study</p><h2 id="cs-t">Weatherboard Cottage in Mornington <span class="smp">(sample)</span></h2></div>
+    <div class="ba box" id="ba" style="overflow:hidden">
       <img src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&amp;fit=crop&amp;w=1600&amp;h=700&amp;q=70" alt="Cottage exterior after repainting" width="1600" height="700" loading="lazy">
       <div class="bf"><img src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&amp;fit=crop&amp;w=1600&amp;h=700&amp;q=70" alt="" width="1600" height="700" loading="lazy"></div>
-      <span class="hd" aria-hidden="true"></span><span class="lb l1">Before</span><span class="lb l2">After</span>
+      <span class="hd" aria-hidden="true"></span><span class="badge l1">Before</span><span class="badge l2">After</span>
       <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
     </div>
     <p class="cap">Demo slider. Real before and after photos from SP Painting jobs will go here.</p>
-    <div class="center" style="margin-top:64px"><h2 id="cs-t">Case Study: Weatherboard Cottage in Mornington <span class="smp">sample</span></h2></div>
     <div class="case">
-      <div class="cs"><h3>The Challenge</h3><p>Salt air had blistered the north and west walls. Several boards were split and the window putty had dropped out.</p></div>
-      <div class="cs"><h3>Our Solution</h3><p>Pressure wash, scrape and sand, replace split boards, re-putty windows, prime bare timber and apply two coats of exterior acrylic.</p></div>
-      <div class="cs"><h3>The Outcome</h3><p>Finished in 8 days with no rain delays. The owners booked us again for the fence and deck.</p></div>
+      <div class="box"><span class="k">Challenge</span><h3>Salt air and split boards</h3><p>Salt air had blistered the north and west walls. Several boards were split and the window putty had dropped out.</p></div>
+      <div class="box"><span class="k">Solution</span><h3>Full prep, then two coats</h3><p>Pressure wash, scrape and sand, replace split boards, re-putty windows, prime bare timber and apply two coats of exterior acrylic.</p></div>
+      <div class="box"><span class="k">Outcome</span><h3>Done in 8 days</h3><p>Finished with no rain delays. The owners booked us again for the fence and deck.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec soft" id="prices" aria-labelledby="pc-t">
+<section class="sec" id="prices" aria-labelledby="pc-t">
   <div class="wrap">
-    <div class="head"><h2 id="pc-t">How Much Do Professional Painting Services in Melbourne Cost?</h2><p>Typical ranges for Melbourne homes, paint and labour included. Use them to plan, then get a fixed price from us.</p></div>
+    <div class="head-2"><div><p class="lbl">Price guide</p><h2 id="pc-t">How Much Do Professional Painting Services in Melbourne Cost?</h2></div><p>Typical ranges for Melbourne homes, paint and labour included. Use them to plan, then get a fixed price from us.</p></div>
     <div class="pgrid">
       <div>
-        <div class="pt"><table>
+        <div class="box tw"><table class="pt">
           <thead><tr><th scope="col">Job</th><th scope="col">Typical range</th></tr></thead>
           <tbody>
             <tr><th scope="row">Single bedroom</th><td>$650 to $1,100</td></tr>
@@ -594,9 +539,9 @@ footer a:hover{color:var(--y)}
             <tr><th scope="row">Fence (per metre)</th><td>$25 to $45</td></tr>
           </tbody>
         </table></div>
-        <p class="pnote">Indicative only. Your written quote is fixed after an on-site visit. <span class="smp">sample figures</span></p>
+        <p class="pnote">Indicative only. Your written quote is fixed after an on-site visit. <span class="smp">(sample figures)</span></p>
       </div>
-      <div class="cost">
+      <div class="cost box pad">
         <h3>What Affects the Cost?</h3>
         <dl>
           <div><dt>Size</dt><dd>Floor area, storeys and ceiling heights.</dd></div>
@@ -611,90 +556,96 @@ footer a:hover{color:var(--y)}
   </div>
 </section>
 
-<section class="sec" id="areas" aria-labelledby="ar-t">
-  <div class="wrap">
-    <div class="areas">
-      <div>
-        <h2 id="ar-t">House Painters Across Melbourne's East and Bayside</h2>
-        <p>Based in Melbourne and working across the eastern suburbs, bayside and the Mornington Peninsula. Pick your suburb for local projects and prices.</p>
-        <ul class="sub">
-          <li><a href="/painters-hawthorn/">Hawthorn</a></li><li><a href="/painters-camberwell/">Camberwell</a></li><li><a href="/painters-kew/">Kew</a></li><li><a href="/painters-balwyn/">Balwyn</a></li><li><a href="/painters-canterbury/">Canterbury</a></li><li><a href="/painters-toorak/">Toorak</a></li><li><a href="/painters-brighton/">Brighton</a></li><li><a href="/painters-glen-waverley/">Glen Waverley</a></li><li><a href="/painters-wheelers-hill/">Wheelers Hill</a></li><li><a href="/painters-vermont-south/">Vermont South</a></li><li><a href="/painters-mornington/">Mornington</a></li>
-        </ul>
-        <p class="mut">Also Surrey Hills, Malvern, Glen Iris, Mount Waverley and Doncaster.</p>
-      </div>
-      <div class="map"><iframe title="Map of Melbourne, SP Painting service area" src="https://maps.google.com/maps?q=Melbourne%20VIC&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<section class="sec off" id="areas" aria-labelledby="ar-t">
+  <div class="wrap areas">
+    <div>
+      <p class="lbl">Service areas</p>
+      <h2 id="ar-t">House Painters Across Melbourne's East and Bayside</h2>
+      <p>Based in Melbourne and working across the eastern suburbs, bayside and the Mornington Peninsula. Pick your suburb for local projects and prices.</p>
+      <ul class="subs">
+        <li><a href="/painters-hawthorn/">Hawthorn</a></li><li><a href="/painters-camberwell/">Camberwell</a></li><li><a href="/painters-kew/">Kew</a></li><li><a href="/painters-balwyn/">Balwyn</a></li><li><a href="/painters-canterbury/">Canterbury</a></li><li><a href="/painters-toorak/">Toorak</a></li><li><a href="/painters-brighton/">Brighton</a></li><li><a href="/painters-glen-waverley/">Glen Waverley</a></li><li><a href="/painters-wheelers-hill/">Wheelers Hill</a></li><li><a href="/painters-vermont-south/">Vermont South</a></li><li><a href="/painters-mornington/">Mornington</a></li>
+      </ul>
+      <p style="margin:0">Also Surrey Hills, Malvern, Glen Iris, Mount Waverley and Doncaster.</p>
     </div>
-    <div class="mid" style="margin-top:56px">
-      <div><h2>Planning a repaint this season?</h2><p>Spring and summer book out early. Lock in a quote now.</p></div>
-      <div class="ctas"><a class="btn btn-y" href="#quote">Get a Free Quote</a><a class="btn btn-line" href="tel:+61470234567">Call 0470 234 567</a></div>
-    </div>
+    <div class="map img"><iframe title="Map of Melbourne, SP Painting service area" src="https://maps.google.com/maps?q=Melbourne%20VIC&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
 </section>
 
-<section class="sec soft" aria-labelledby="rv-t">
+<section class="sec dark band" aria-labelledby="bd-t">
   <div class="wrap">
-    <div class="center"><h2 id="rv-t">What Our Customers Say</h2><p>Placeholders for now. The live site will show SP Painting's real Google reviews.</p></div>
+    <p class="lbl" style="justify-content:center">Book early</p>
+    <h2 id="bd-t">Planning a Repaint This Season?</h2>
+    <p>Spring and summer book out early. Lock in a written quote now and pick a start date that suits you.</p>
+    <div class="ctas"><a class="btn btn-r" href="#quote">Get a Free Quote</a><a class="btn btn-ol" href="tel:+61470234567">Call 0470 234 567</a></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rv-t">
+  <div class="wrap">
+    <div class="head head-c"><p class="lbl">Reviews</p><h2 id="rv-t">What Our Customers Say</h2><p>Placeholders for now. The live site will show SP Painting's real Google reviews.</p></div>
     <div class="rv">
-      <div class="agg"><b>4.9</b><div class="stars" role="img" aria-label="4.9 out of 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div><p>Based on 120+ Google reviews <span class="smp">sample</span></p></div>
+      <div class="agg box"><b>4.9</b><div class="stars" role="img" aria-label="4.9 out of 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div><p>Based on 120+ Google reviews <span class="smp">(sample)</span></p></div>
       <div class="rcards">
-        <div class="rc"><p>"Clear quote, turned up every day at 7.30 and left the place spotless. The cornices look brand new."</p><small><b>Sample review</b> · Camberwell</small></div>
-        <div class="rc"><p>"Did our rendered double-storey and fixed cracks the last painter just painted over. Great communication."</p><small><b>Sample review</b> · Glen Waverley</small></div>
-        <div class="rc"><p>"Painted our office over two weekends so we never closed. Followed the strata rules to the letter."</p><small><b>Sample review</b> · Brighton</small></div>
+        <div class="rc box"><div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div><p>"Clear quote, turned up every day at 7.30 and left the place spotless. The cornices look brand new."</p><small>Sample review · Camberwell</small></div>
+        <div class="rc box"><div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div><p>"Did our rendered double-storey and fixed cracks the last painter just painted over. Great communication."</p><small>Sample review · Glen Waverley</small></div>
+        <div class="rc box"><div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div><p>"Painted our office over two weekends so we never closed. Followed the strata rules to the letter."</p><small>Sample review · Brighton</small></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="cr-t">
+<section class="sec off" aria-labelledby="cr-t">
   <div class="wrap">
-    <div class="center"><h2 id="cr-t">Credentials You Can Check</h2><p>Copies are provided with every quote on request.</p></div>
+    <div class="head head-c"><p class="lbl">Credentials</p><h2 id="cr-t">Credentials You Can Check</h2><p>Copies are provided with every quote on request.</p></div>
     <div class="cred">
-      <div class="cr"><small>Accreditation</small><h3>Dulux Accredited Painter</h3><p>Assessed on workmanship and product use. <span class="smp">sample</span></p></div>
-      <div class="cr dk"><small>Insurance</small><h3>$20M Public Liability</h3><p>Certificate of currency on request. <span class="smp">sample</span></p></div>
-      <div class="cr"><small>Membership</small><h3>Master Painters Victoria</h3><p>Bound by the industry code of practice. <span class="smp">sample</span></p></div>
+      <div class="cr box"><small>Accreditation</small><h3>Dulux Accredited Painter</h3><p>Assessed on workmanship and product use. <span class="smp">(sample)</span></p></div>
+      <div class="cr box"><small>Insurance</small><h3>$20M Public Liability</h3><p>Certificate of currency on request. <span class="smp">(sample)</span></p></div>
+      <div class="cr box"><small>Membership</small><h3>Master Painters Victoria</h3><p>Bound by the industry code of practice. <span class="smp">(sample)</span></p></div>
     </div>
   </div>
 </section>
 
-<section class="sec soft" aria-labelledby="bl-t">
+<section class="sec" aria-labelledby="bl-t">
   <div class="wrap">
-    <div class="head"><h2 id="bl-t">Painting Tips &amp; Guides</h2><p>Straight answers from Melbourne painters.</p></div>
+    <div class="head-2"><div><p class="lbl">Guides</p><h2 id="bl-t">Painting Tips &amp; Guides</h2></div><p>Straight answers from Melbourne painters.</p></div>
     <div class="blog">
-      <a class="bp" href="/blog/how-often-repaint-house-melbourne/"><div class="ph"><img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Grey house with white trims" width="640" height="400" loading="lazy"></div><div class="bd"><small>Exterior</small><h3>How often should you repaint your house in Melbourne?</h3><span>Read more</span></div></a>
-      <a class="bp" href="/blog/prepare-house-before-painters-arrive/"><div class="ph"><img src="https://images.unsplash.com/photo-1595814433015-e6f5ce69614e?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Painters on drop sheets ready to start" width="640" height="400" loading="lazy"></div><div class="bd"><small>Planning</small><h3>How to prepare your house before painters arrive</h3><span>Read more</span></div></a>
-      <a class="bp" href="/blog/strata-painting-melbourne/"><div class="ph"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Open-plan office interior" width="640" height="400" loading="lazy"></div><div class="bd"><small>Commercial</small><h3>Strata painting: what owners corporations should ask</h3><span>Read more</span></div></a>
+      <a class="card box lift" href="/blog/how-often-repaint-house-melbourne/"><div class="ph"><img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Grey house with white trims" width="640" height="400" loading="lazy"></div><div class="bd"><small>Exterior</small><h3>How often should you repaint your house in Melbourne?</h3><span class="link">Read more</span></div></a>
+      <a class="card box lift" href="/blog/prepare-house-before-painters-arrive/"><div class="ph"><img src="https://images.unsplash.com/photo-1595814433015-e6f5ce69614e?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Painters on drop sheets ready to start" width="640" height="400" loading="lazy"></div><div class="bd"><small>Planning</small><h3>How to prepare your house before painters arrive</h3><span class="link">Read more</span></div></a>
+      <a class="card box lift" href="/blog/strata-painting-melbourne/"><div class="ph"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=70" alt="Open-plan office interior" width="640" height="400" loading="lazy"></div><div class="bd"><small>Commercial</small><h3>Strata painting: what owners corporations should ask</h3><span class="link">Read more</span></div></a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="faq" aria-labelledby="fq-t">
+<section class="sec off" id="faq" aria-labelledby="fq-t">
   <div class="wrap faqg">
     <div>
-      <h2 id="fq-t" style="margin-bottom:20px">Frequently Asked Questions</h2>
-      <div class="help"><h3>Still have questions?</h3><p>Talk to a painter, not a call centre.</p><a class="btn btn-y" href="tel:+61470234567">Call 0470 234 567</a><a class="btn btn-line" href="#quote">Get a Free Quote</a></div>
+      <p class="lbl">FAQ</p>
+      <h2 id="fq-t">Frequently Asked Questions</h2>
+      <p>Quick answers on cost, timing and how we work.</p>
+      <div class="help box"><h3>Still have questions?</h3><p style="margin:0">Talk to a painter, not a call centre.</p><a class="btn btn-r" href="tel:+61470234567">Call 0470 234 567</a><a class="btn btn-o" href="#quote">Get a Free Quote</a></div>
     </div>
     <div>
-      <details open><summary>How much do professional painting services in Melbourne cost?</summary><p>A bedroom is usually $650 to $1,100 and a three-bedroom interior $6,500 to $12,000. Exteriors depend on size, storeys and condition. You get a fixed written quote after a free visit.</p></details>
-      <details><summary>How quickly can you start?</summary><p>Quotes are usually booked within a few days. Most jobs start two to four weeks after you accept, sooner for small interiors.</p></details>
-      <details><summary>How long does it take to paint a house?</summary><p>A three-bedroom interior takes five to seven working days. A single-storey weatherboard exterior takes eight to twelve, depending on weather and prep.</p></details>
-      <details><summary>Do I need to move out or move furniture?</summary><p>No. We move and cover furniture, keep one room usable at a time and clean up every afternoon.</p></details>
-      <details><summary>What paint do you use?</summary><p>Premium Australian-made paint systems, low-odour acrylics inside and exterior acrylics rated for UV. Products and sheens are listed on your quote.</p></details>
-      <details><summary>How many coats do you apply?</summary><p>Two top coats, plus undercoat on bare, patched or stained areas. A big colour change can need a third coat, priced up front.</p></details>
-      <details><summary>Are you insured and do you use subcontractors?</summary><p>We carry public liability insurance and every painter is our own police-checked employee. We don't hand jobs to subcontractors.</p></details>
-      <details><summary>Do you work on strata and commercial buildings after hours?</summary><p>Yes. Nights and weekends for shops, offices and clinics, and we follow owners corporation rules for common areas.</p></details>
-      <details><summary>Is there a warranty?</summary><p>Yes, a written workmanship warranty. If paint flakes or peels because of our prep or application, we fix it.</p></details>
-      <details><summary>Which suburbs do you service?</summary><p>Most of Melbourne, mainly the inner east, the Waverley area, bayside and the Mornington Peninsula.</p></details>
+      <details class="box" open><summary>How much do professional painting services in Melbourne cost?</summary><p class="ans">A bedroom is usually $650 to $1,100 and a three-bedroom interior $6,500 to $12,000. Exteriors depend on size, storeys and condition. You get a fixed written quote after a free visit.</p></details>
+      <details class="box"><summary>How quickly can you start?</summary><p class="ans">Quotes are usually booked within a few days. Most jobs start two to four weeks after you accept, sooner for small interiors.</p></details>
+      <details class="box"><summary>How long does it take to paint a house?</summary><p class="ans">A three-bedroom interior takes five to seven working days. A single-storey weatherboard exterior takes eight to twelve, depending on weather and prep.</p></details>
+      <details class="box"><summary>Do I need to move out or move furniture?</summary><p class="ans">No. We move and cover furniture, keep one room usable at a time and clean up every afternoon.</p></details>
+      <details class="box"><summary>What paint do you use?</summary><p class="ans">Premium Australian-made paint systems, low-odour acrylics inside and exterior acrylics rated for UV. Products and sheens are listed on your quote.</p></details>
+      <details class="box"><summary>How many coats do you apply?</summary><p class="ans">Two top coats, plus undercoat on bare, patched or stained areas. A big colour change can need a third coat, priced up front.</p></details>
+      <details class="box"><summary>Are you insured and do you use subcontractors?</summary><p class="ans">We carry public liability insurance and every painter is our own police-checked employee. We don't hand jobs to subcontractors.</p></details>
+      <details class="box"><summary>Do you work on strata and commercial buildings after hours?</summary><p class="ans">Yes. Nights and weekends for shops, offices and clinics, and we follow owners corporation rules for common areas.</p></details>
+      <details class="box"><summary>Is there a warranty?</summary><p class="ans">Yes, a written workmanship warranty. If paint flakes or peels because of our prep or application, we fix it.</p></details>
+      <details class="box"><summary>Which suburbs do you service?</summary><p class="ans">Most of Melbourne, mainly the inner east, the Waverley area, bayside and the Mornington Peninsula.</p></details>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0" aria-labelledby="fn-t">
+<section class="sec" aria-labelledby="fn-t">
   <div class="wrap">
-    <div class="final">
+    <div class="final box">
+      <p class="lbl" style="justify-content:center">Free quote</p>
       <h2 id="fn-t">Request Your Free Painting Quote</h2>
       <p>Tell us what needs painting. We'll measure up and send a written quote with every surface, coat and product listed.</p>
-      <div class="ctas"><a class="btn btn-y" href="#quote">Get a Free Painting Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-w" href="tel:+61470234567">Call 0470 234 567</a></div>
-      <small>Fully insured · Our own painters · Written warranty <span class="smp">sample</span></small>
+      <div class="ctas"><a class="btn btn-r" href="#quote">Get a Free Painting Quote</a><a class="btn btn-o" href="tel:+61470234567">Call 0470 234 567</a></div>
     </div>
   </div>
 </section>
@@ -702,16 +653,16 @@ footer a:hover{color:var(--y)}
 
 <footer>
   <div class="wrap">
-    <div class="fg4">
-      <div><img src="../../assets/logo/sp-logo.png" alt="Superior Plus Painting &amp; Remodeling logo" width="400" height="152" loading="lazy"><p>Residential and commercial painters in Melbourne.</p><p><a href="tel:+61470234567">0470 234 567</a><br><a href="mailto:sppainting.remodeling@gmail.com">sppainting.remodeling@gmail.com</a></p></div>
+    <div class="fgrid">
+      <div><img class="flogo" src="../../assets/logo/sp-logo.png" alt="Superior Plus Painting &amp; Remodeling logo" width="400" height="152" loading="lazy"><p>Residential and commercial painters in Melbourne.</p><p><a href="tel:+61470234567">0470 234 567</a><br><a href="mailto:sppainting.remodeling@gmail.com">sppainting.remodeling@gmail.com</a></p></div>
       <div><h3>Services</h3><ul><li><a href="/interior-painting/">Interior</a></li><li><a href="/exterior-painting/">Exterior</a></li><li><a href="/residential-painting/">Residential</a></li><li><a href="/commercial-painting/">Commercial</a></li><li><a href="/roof-painting/">Roof</a></li><li><a href="/fence-painting/">Fence</a></li><li><a href="/deck-painting-staining/">Deck</a></li><li><a href="/wallpaper-removal/">Wallpaper removal</a></li><li><a href="/plaster-repairs/">Plaster repairs</a></li><li><a href="/additional-property-services/">Other services</a></li></ul></div>
       <div><h3>Areas</h3><ul><li><a href="/painters-hawthorn/">Hawthorn</a></li><li><a href="/painters-camberwell/">Camberwell</a></li><li><a href="/painters-kew/">Kew</a></li><li><a href="/painters-balwyn/">Balwyn</a></li><li><a href="/painters-brighton/">Brighton</a></li><li><a href="/painters-glen-waverley/">Glen Waverley</a></li><li><a href="/painters-mornington/">Mornington</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="/about/">About</a></li><li><a href="/projects/">Projects</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://www.facebook.com/people/Superior-Plus-Painting-Remodeling-Services/100075874374049/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
-    <div class="fb"><span>© 2026 Superior Plus Painting &amp; Remodeling · ABN 00 000 000 000 <span class="smp">sample</span></span><span>Design sample, not the live website</span></div>
+    <div class="fb"><span>© 2026 Superior Plus Painting &amp; Remodeling · ABN 00 000 000 000 <span class="smp">(sample)</span></span><span class="note">Design sample. Stock photos; items marked (sample) are placeholders until confirmed.</span></div>
   </div>
 </footer>
-<div class="cbar"><a href="tel:+61470234567">Call Now</a><a href="#quote">Free Quote</a></div>
+<div class="cbar"><a class="btn btn-g" href="tel:+61470234567">Call Now</a><a class="btn btn-r" href="#quote">Free Quote</a></div>
 
 <script>
 (function(){
@@ -721,7 +672,7 @@ footer a:hover{color:var(--y)}
   var f=document.getElementById('qf'),err=f.querySelector('.ferr');
   function go(n){
     f.querySelectorAll('[data-step]').forEach(function(s){s.hidden=s.getAttribute('data-step')!==n});
-    f.querySelector('.stp .n').textContent=n;f.querySelector('.stp .lbl').textContent=n==='1'?'· The job':'· Your details';
+    f.querySelector('.prog .n').textContent=n;f.querySelector('.prog .b2').classList.toggle('on',n==='2');
     var el=f.querySelector('[data-step="'+n+'"] input,[data-step="'+n+'"] select');if(el)el.focus();
   }
   function ok1(){var a=f.querySelector('#q-svc').value!=='',b=f.querySelector('#q-sub').value.trim()!=='';err.hidden=a&&b;return a&&b}
