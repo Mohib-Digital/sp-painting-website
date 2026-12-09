@@ -11,7 +11,7 @@ Permanent instructions for every Claude Code session on this repository. Read fu
 - **This repo:** homepage design samples shown to the client before the real build.
 - **Live samples (GitHub Pages):** https://mohib-digital.github.io/sp-painting-website/
 - **Homepage target keyword:** *Professional painting services in Melbourne* (H1, `<title>`, meta description, first paragraph).
-- **Brand colours (from logo):** forest green `#284725`, yellow `#F2C31A`, deep red `#8F2824`. Logo: `assets/logo/sp-logo.png`.
+- **Brand colours (from logo):** forest green `#284725`, yellow `#F2C31A` (review stars only, never a background), deep red `#8F2824`. Logo: `assets/logo/sp-logo.png`.
 - **Services (each will get its own page):** Residential, Commercial, Interior, Exterior, Roof, Fence, Deck Painting & Staining,
   Wallpaper Removal, Plaster Repairs, plus Additional Property Services.
 - **Priority suburbs:** Hawthorn, Camberwell, Kew, Balwyn, Canterbury, Toorak, Brighton, Glen Waverley, Wheelers Hill,
@@ -69,9 +69,9 @@ Permanent instructions for every Claude Code session on this repository. Read fu
 index.html                    redirect to samples/
 robots.txt, .nojekyll         keep samples out of search, plain static hosting
 samples/index.html            concept chooser for the client
-samples/concept-1-heritage/   Concept 1 · Editorial Craft (paper tones, Fraunces serif, period homes)
-samples/concept-2-bold/       Concept 2 · Local Pro (dark photo hero, 2-step quote form, Archivo, lead-gen)
-samples/concept-3-fresh/      Concept 3 · Colour Studio (white + yellow blocks, bento tiles, colour advice)
+samples/concept-1-heritage/   Concept 1 · Clean Light (off-white hero, photo + floating card, form section below)
+samples/concept-2-bold/       Concept 2 · Local Pro (dark photo hero, white 2-step quote card, lead-gen)
+samples/concept-3-fresh/      Concept 3 · Premium Dark Hero (dark green hero, tabbed quote card, light page)
 assets/logo/sp-logo.png       logo (cut from a screenshot — replace with client's original file when received)
 docs/                         competitor research, sitemap, hosting notes (NOT published to Pages)
 tools/build_site.sh           builds _site/ (only samples + logo are published)
@@ -94,6 +94,22 @@ tools/check_site.py           site checks (local, --remote image check, --live)
   pills, gradient blobs or glowing shadows. Layouts must be rebuildable in Elementor: plain sections, no fragile JS.
 - `tools/check_site.py` enforces the dash, emoji, buzzword, keyword, word-count and noindex rules and fails CI on them.
 
+## Design system (round 2, applies to every concept and future page)
+- Fonts: only Oswald (headings), Outfit (body) and Inter (buttons) from Google Fonts. H1 52px/36px mobile, H2 42px/30px,
+  line-height 1.15, Oswald 700; H3 Oswald 600 20px/1.3. Body Outfit 500 16px/28px `#4A4F5C` (on dark rgba(245,247,250,.74)),
+  lead 18px/30px. Section label above each H2: Outfit 600 13px uppercase, 2.2px tracking, red, 28px line before it
+  (on dark sections the label uses a lighter red `#E9A9A4` for contrast). Buttons Inter 600 15.5px, 16px 28px, radius 10px.
+- Colour: **no yellow backgrounds anywhere; `#F2C31A` only on review stars.** Light sections alternate `#FFFFFF` / `#FAF8F4`;
+  dark `#13231A` for at most 3 sections (hero or one CTA band, plus footer). Primary button red `#8F2824` (hover `#74201D`),
+  secondary forest green `#284725` or white outline on dark. Headings `#15171C`, body `#4A4F5C`, borders `#E8E6E0`.
+- Boxes: cards, forms, images, tables, FAQ items, stats get radius 16px (controls 10px, badges 8px), 1px `#E8E6E0` border,
+  shadow `0 12px 32px -14px rgba(21,23,28,.18)`; hover lift -4px with `0 20px 40px -16px rgba(21,23,28,.24)`, 200ms.
+- Spacing variables: section 96px (64px mobile), heading block to content 48px, grid gap 24px, card padding 28px (20px mobile),
+  max content width 1200px. Sample labels: quiet grey "(sample)" in Outfit 12px `#8A8F99`, never yellow pills or note bars.
+- The shared CSS lives between `/* ==== SP design system (shared by all three concepts) ==== */` and
+  `/* ==== end design system ==== */`; concept 2 is the master copy, keep the block identical in all three concepts.
+- `check_site.py` fails on yellow CSS backgrounds (except selectors containing "star") and on any other Google Font.
+
 ## Progress log
 - **2026-12-09** — Repo created empty; a Claude Code session added a first CLAUDE.md on `claude/zen-wright-abk06l`.
 - **2026-12-09** — Three homepage concepts (Heritage Craft, Bold Local Pro, Fresh Colour Studio), concept chooser, logo,
@@ -104,3 +120,7 @@ tools/check_site.py           site checks (local, --remote image check, --live)
   Colour Studio. `check_site.py` extended (copy rules, keyword placement, word count, `--remote` image check, added to CI),
   chooser and README updated. Waiting on client facts listed in the session report (photos, reviews, licence, insurance,
   warranty, years, ABN, memberships, hours, logo file).
+- **2026-12-09** — Redesign round 2: one design system for all three concepts (references mohibdigital.com typography,
+  plumberarlingtonheights.com, dubaivipchauffeur.com, learnquranonlineusa.com). Local Pro restyled (f1eaaf7), concept 1
+  rebuilt as Clean Light (2a22e3f), concept 3 rebuilt as Premium Dark Hero (713d98f), chooser restyled, yellow-background and
+  font checks added to `check_site.py`. The four reference sites were added to the cloud environment's allowed hosts.

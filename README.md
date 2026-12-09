@@ -7,9 +7,13 @@ Built by Mohib Digital. Target keyword: **Professional painting services in Melb
 
 | Concept | Folder | Direction |
 |---|---|---|
-| 1 · Editorial Craft | `samples/concept-1-heritage/` | Warm paper tones, serif headings, forest green. Calm and premium, for period homes in the inner east. |
-| 2 · Local Pro | `samples/concept-2-bold/` | Dark photo hero with a 2-step quote form, yellow actions, trades-style layout built for calls and enquiries. |
-| 3 · Colour Studio | `samples/concept-3-fresh/` | Bright white pages, yellow blocks, bento photo tiles, free colour advice and a try-a-colour wall. |
+| 1 · Clean Light | `samples/concept-1-heritage/` | Light off-white hero, headline left, large rounded photo right with a floating info card, quote form in its own section below. |
+| 2 · Local Pro | `samples/concept-2-bold/` | Dark photo hero with a white 2-step quote card and a credentials bar, trades-style layout built for calls and enquiries. |
+| 3 · Premium Dark Hero | `samples/concept-3-fresh/` | Full-width dark green photo hero with a tall Home/Business quote card, then light sections and a try-a-colour wall. |
+
+All three share one design system: Oswald headings, Outfit body, Inter buttons; white and `#FAF8F4` sections with at most three
+dark `#13231A` bands; red `#8F2824` primary buttons, forest green `#284725` secondary; 16px rounded boxes with a 1px `#E8E6E0`
+border and soft shadow. Yellow `#F2C31A` appears only on review stars.
 
 The competitor research behind the redesign is in `docs/competitor-homepage-audit.md`.
 
@@ -30,6 +34,8 @@ Add `--remote` to also confirm every external image URL loads (CI does this).
 - a banned buzzword (elevate, transform, seamless, unleash, unlock, effortless, "your vision", "look no further", "in today's world")
 - the keyword missing from a concept's title, H1, meta description, first 100 words, or fewer than 2 H2s
 - a concept under 1,200 or over 2,000 words, a missing `noindex`, or a `robots.txt` that doesn't block crawling
+- a CSS background in the brand yellow or a close shade on anything except review stars
+- a Google Fonts link loading any family other than Oswald, Outfit or Inter
 - broken internal links, invalid JSON-LD, inline script syntax errors, or anything that looks like a secret
 
 Working rules for Claude Code sessions are in [`CLAUDE.md`](CLAUDE.md).

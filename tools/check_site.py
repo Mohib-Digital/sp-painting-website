@@ -14,18 +14,22 @@ Copy rules: visible text (including alt/placeholder/aria-label, <title>, meta de
 JSON-LD strings) must not contain em dashes, en dashes, emoji or banned buzzwords. Concept pages
 must use the exact homepage keyword in <title>, H1, meta description, the first 100 words after the
 H1 and at least two H2s, and carry the noindex robots meta.
+Design rules: no CSS background in the brand yellow #F2C31A (or a close shade) except on review stars,
+and Google Fonts may only load Oswald, Outfit and Inter.
 Live mode fetches each page (with retries while Pages finishes deploying) and
 confirms HTTP 200 and the expected content.
 """
-import json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
+import colorsys, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 KEYWORD_H1 = re.compile(r"professional painting services in\s+melbourne", re.I)
 DASHES = re.compile("[\u2013\u2014\u2015\u2012]")
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u2190-\u21FF\u2300-\u23FF]")
 BUZZWORDS = re.compile(r"\b(elevat\w*|transform\w*|seamless\w*|unleash\w*|unlock\w*|effortless\w*|your vision|look no further|in today'?s world)\b", re.I)
 WORDS_MIN, WORDS_MAX = 1200, 2000
+ALLOWED_FONTS = {"Oswald", "Outfit", "Inter"}
+COLOR_TOKEN = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(?:yellow|gold|goldenrod|khaki|lightyellow|lemonchiffon)\b", re.I)
 PAGES = ["", "samples/", "samples/concept-1-heritage/", "samples/concept-2-bold/", "samples/concept-3-fresh/"]
 FORBIDDEN = [
     (re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), "GitHub token"),
@@ -49,11 +53,19 @@ class Page(HTMLParser):
         self._h2 = None
         self.body_from_h1 = []  # visible text after the H1 opens
         self._seen_h1 = False
+        self.css, self.inline_styles, self.font_links = [], [], []
+        self._css_buf = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag in ("script", "style", "template"):
             self._skip += 1
+        if tag == "style":
+            self._css_buf = []
+        if a.get("style"):
+            self.inline_styles.append(a["style"])
+        if tag == "link" and "fonts.googleapis.com" in (a.get("href") or ""):
+            self.font_links.append(a["href"])
         for k in ("alt", "title", "placeholder", "aria-label"):
             if a.get(k):
                 self.attr_text.append(a[k])
@@ -87,6 +99,8 @@ class Page(HTMLParser):
                 self._in = None
 
     def handle_data(self, d):
+        if self._css_buf is not None:
+            self._css_buf.append(d)
         if self._in:
             self._buf.append(d)
         if not self._skip:
@@ -99,6 +113,9 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style", "template") and self._skip:
             self._skip -= 1
+        if tag == "style" and self._css_buf is not None:
+            self.css.append("".join(self._css_buf))
+            self._css_buf = None
         if tag == "h2" and self._h2 is not None:
             self.h2s.append(" ".join("".join(self._h2).split()))
             self._h2 = None
@@ -127,6 +144,77 @@ def json_strings(x):
             yield from json_strings(v)
     elif isinstance(x, str):
         yield x
+
+
+def parse_color(tok):
+    """Return (r, g, b, alpha) for a CSS colour token, or None."""
+    t = tok.strip().lower()
+    named = {"yellow": (255, 255, 0), "gold": (255, 215, 0), "goldenrod": (218, 165, 32), "khaki": (240, 230, 140),
+             "lightyellow": (255, 255, 224), "lemonchiffon": (255, 250, 205)}
+    if t in named:
+        return named[t] + (1.0,)
+    if t.startswith("#"):
+        h = t[1:]
+        if len(h) in (3, 4):
+            h = "".join(c * 2 for c in h)
+        if len(h) not in (6, 8):
+            return None
+        alpha = int(h[6:8], 16) / 255 if len(h) == 8 else 1.0
+        return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha
+    nums = re.findall(r"[\d.]+%?", t)
+    if len(nums) < 3:
+        return None
+    vals = [float(n[:-1]) * 2.55 if n.endswith("%") else float(n) for n in nums[:3]]
+    alpha = 1.0
+    if len(nums) > 3:
+        alpha = float(nums[3][:-1]) / 100 if nums[3].endswith("%") else float(nums[3])
+    return int(vals[0]), int(vals[1]), int(vals[2]), alpha
+
+
+def is_yellow(tok):
+    """True for the brand yellow #F2C31A and close shades (golds, warm yellows, pale yellow tints)."""
+    c = parse_color(tok)
+    if not c or c[3] <= 0.02:
+        return False
+    h, l, s = colorsys.rgb_to_hls(c[0] / 255, c[1] / 255, c[2] / 255)
+    return 38 <= h * 360 <= 62 and s >= 0.5 and 0.3 <= l <= 0.92
+
+
+def style_errors(rel, css_blocks, inline_styles, font_links):
+    """Design rules: yellow only on review stars, and only Oswald, Outfit and Inter from Google Fonts."""
+    errors = []
+    css = re.sub(r"/\*.*?\*/", "", "\n".join(css_blocks), flags=re.S)
+    variables = dict(re.findall(r"(--[\w-]+)\s*:\s*([^;{}]+)", css))
+
+    def resolve(value, depth=0):
+        if depth > 5:
+            return value
+        return re.sub(r"var\((--[\w-]+)(?:\s*,\s*([^)]*))?\)",
+                      lambda m: resolve(variables.get(m.group(1), m.group(2) or ""), depth + 1), value)
+
+    def check_decls(selector, body):
+        for decl in body.split(";"):
+            if ":" not in decl:
+                continue
+            prop, value = (x.strip() for x in decl.split(":", 1))
+            if prop.lower() not in ("background", "background-color", "background-image"):
+                continue
+            for tok in COLOR_TOKEN.findall(resolve(value)):
+                if is_yellow(tok) and "star" not in selector.lower():
+                    errors.append(f"{rel}: yellow background '{tok}' on '{selector.strip()[:60]}' (yellow is only for review stars)")
+
+    for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        check_decls(selector, body)
+    for style in inline_styles:
+        check_decls("[style attribute]", style)
+    for href in font_links:
+        for fam in parse_qs(urlparse(href.replace("&amp;", "&")).query).get("family", []):
+            name = fam.split(":")[0].replace("+", " ").strip()
+            if name not in ALLOWED_FONTS:
+                errors.append(f"{rel}: Google Fonts loads '{name}' (only {', '.join(sorted(ALLOWED_FONTS))} are allowed)")
+    for imp in re.findall(r"@import[^;]*fonts\.googleapis\.com[^;]*", css):
+        errors.append(f"{rel}: load Google Fonts with a <link>, not @import ({imp[:60]})")
+    return errors
 
 
 def copy_errors(rel, texts):
@@ -192,6 +280,7 @@ def check_local(root, remote=False):
             errors += copy_errors(rel, [("visible text", visible), ("alt/placeholder/label text", " | ".join(p.attr_text)),
                                         ("<title>", p.title), ("meta description", p.meta_desc),
                                         ("JSON-LD", " | ".join(ld_text))])
+            errors += style_errors(rel, p.css, p.inline_styles, p.font_links)
             for u in p.images:
                 images.setdefault(u, rel)
             if re.search(r"samples/concept-[^/]+/index\.html$", rel.replace(os.sep, "/")):
